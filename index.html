@@ -118,10 +118,6 @@
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
                         설정 링크 복사
                     </button>
-                    <button type="button" onclick="copySummaryToClipboard()" class="text-xs bg-[#3B82F6] hover:bg-[#2563EB] text-white px-3 py-2 rounded-lg transition flex items-center gap-1.5 font-semibold shadow-xs">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-                        전체 백업 복사
-                    </button>
                 </div>
             </div>
 
@@ -366,14 +362,14 @@
                 <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-3">
                     <div>
                         <span class="inline-block text-[11px] font-extrabold text-[#0e6ca5] bg-white/85 px-2.5 py-0.5 rounded-full mb-1">
-                            💰 납부 금액 기준 진행률 (공급대금 + 옵션 + 세금·부대비용 총액 대비)
+                            💰 납부 금액 기준 진행률<br>(공급대금 + 옵션 + 세금·부대비용 총액 대비)
                         </span>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900">
                             납부 완료 <span id="paid-total-display" class="text-[#0e6ca5]">0원</span>
                             <span class="text-xs sm:text-sm font-bold text-slate-600 ml-1">/ 총 <span id="all-target-display">602,210,400원</span></span>
                         </h2>
                     </div>
-                    <div class="bg-white/90 px-4 py-2 rounded-xl border border-slate-200/90 text-right self-start sm:self-auto">
+                    <div class="bg-white/90 px-4 py-2 rounded-xl border border-slate-200/90 text-center self-stretch sm:self-auto">
                         <div class="text-[11px] font-semibold text-slate-500">앞으로 남은 잔여 자금</div>
                         <div id="remaining-total-display" class="text-lg font-black text-slate-900">602,210,400원</div>
                     </div>
@@ -406,13 +402,13 @@
 
                         <!-- 주요 월 빠른 이동 -->
                         <div class="flex flex-wrap gap-1 mb-3 pb-3 border-b border-slate-100">
-                            <button type="button" onclick="jumpToScheduleDate(2026, 12)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">26.12</button>
-                            <button type="button" onclick="jumpToScheduleDate(2027, 2)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">계약2차(27.02)</button>
-                            <button type="button" onclick="jumpToScheduleDate(2027, 6)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도1(27.06)</button>
-                            <button type="button" onclick="jumpToScheduleDate(2027, 10)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도2(27.10)</button>
-                            <button type="button" onclick="jumpToScheduleDate(2028, 3)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도3(28.03)</button>
-                            <button type="button" onclick="jumpToScheduleDate(2028, 9)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도4(28.09)</button>
-                            <button type="button" onclick="jumpToScheduleDate(2029, 5)" class="text-[11px] font-semibold bg-blue-100 text-[#0e6ca5] px-2 py-1 rounded-md">입주(29.05)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2026, 12)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">계약금1차</button>
+                            <button type="button" onclick="jumpToScheduleDate(2027, 2)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">계약금2차(27.02)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2027, 6)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도금1차(27.06)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2027, 10)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도금2차(27.10)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2028, 3)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도금3차(28.03)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2028, 9)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도금4차(28.09)</button>
+                            <button type="button" onclick="jumpToScheduleDate(2029, 5)" class="text-[11px] font-semibold bg-blue-100 text-[#0e6ca5] px-2 py-1 rounded-md">잔금</button>
                         </div>
 
                         <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 mb-1.5">
@@ -431,10 +427,10 @@
                         </div>
                         <p class="text-[11px] text-slate-500">계약금 1차(1천만)·2차(나머지) 실제 이체일이나 취득세·등기비·이사비 등 부대비용 지출 내역을 기재하세요.</p>
 
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1">입금 날짜</label>
-                                <input type="date" id="custom-pay-date" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold focus:outline-none focus:border-[#3B82F6]">
+                                <input type="date" id="custom-pay-date" class="w-full min-w-0 appearance-nonetext-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold focus:outline-none focus:border-[#3B82F6]">
                             </div>
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1">항목 구분</label>
@@ -1735,7 +1731,7 @@
         function renderPaymentLedger() {
             const container = document.getElementById('payment-ledger-list');
             if (state.paymentLogs.length === 0) {
-                container.innerHTML = `<div class="text-slate-400 italic text-center py-4">아직 납부 완료로 기록된 내역이 없습니다. 위 체크리스트를 누르거나 날짜·금액을 직접 등록해 보세요!</div>`;
+                container.innerHTML = `<div class="text-slate-400 italic text-center py-4">아직 납부 완료로 기록된 내역이 없습니다.<br>위 체크리스트를 누르거나 날짜·금액을 직접 등록해 보세요!</div>`;
                 return;
             }
 
@@ -1836,7 +1832,7 @@
 
             evBox.innerHTML = items.length > 0
                 ? items.join('')
-                : `<div class="text-slate-400 text-center py-1">이달의 입금 기록이나 예정 일정이 없습니다. (날짜 클릭 시 입력란에 자동 세팅)</div>`;
+                : `<div class="text-slate-400 text-center py-1">이달의 입금 기록이나 예정 일정이 없습니다.<br>(날짜 클릭 시 입력란에 자동 세팅)</div>`;
         }
 
         function selectCalendarDate(dateISO) {
