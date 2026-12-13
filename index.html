@@ -658,8 +658,8 @@
                                 <button type="button" onclick="switchTab('loan')" class="text-[11px] font-bold text-[#0e6ca5] underline">대출 조건 조정 →</button>
                             </div>
                             <div class="flex flex-wrap items-baseline justify-between gap-2 mt-1">
-                                <span id="home-cash-remain-amount" class="text-xl sm:text-2xl font-black text-[#0e6ca5]">247,810,400원</span>
-                                <span id="home-cash-remain-sub" class="text-[11px] font-semibold text-slate-600">중도금 대출 제외 기준</span>
+                                <span id="home-cash-remain-amount" class="text-xl sm:text-2xl font-black text-[#0e6ca5]">302,210,400원</span>
+                                <span id="home-cash-remain-sub" class="text-[11px] font-semibold text-slate-600">중도금대출 + 잔금대출 중복 차감 방지 적용</span>
                             </div>
                         </div>
                     </div>
@@ -716,19 +716,17 @@
                             <button type="button" onclick="switchTab('loan')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">대출 설정 →</button>
                         </div>
                         <div class="text-sm font-bold text-slate-700">예상 월 대출 원리금 상환액</div>
-                        <div id="home-step3-monthly" class="text-2xl font-black text-slate-900 mt-1">1,432,246원<span class="text-xs font-semibold text-slate-500"> /월</span></div>
+                        <div id="home-step3-monthly" class="text-2xl font-black text-slate-900 mt-1">1,233,012원<span class="text-xs font-semibold text-slate-500"> /월</span></div>
                     </div>
                     <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
                         <div class="flex justify-between"><span>예상 입주 대출 원금</span><span id="home-step3-principal" class="font-semibold text-slate-700">300,000,000원</span></div>
-                        <div class="flex justify-between"><span>적용 금리 · 기간</span><span id="home-step3-terms" class="font-semibold text-slate-700">연 4.0% · 30년</span></div>
+                        <div class="flex justify-between"><span>적용 금리 · 기간</span><span id="home-step3-terms" class="font-semibold text-slate-700">연 2.8% · 30년</span></div>
                         <div class="flex justify-between"><span>대출 차감 후 총 소요자금</span><span id="home-step3-netcash" class="font-extrabold text-[#0e6ca5]">302,210,400원</span></div>
                     </div>
                 </div>
             </div>
 
-            <!-- =================================================================
-                 [신규 1 & 5] 기존 자산 입력(부부/카테고리 다중 셀) + 입주 전 준비액·월별 저축액
-            ================================================================= -->
+            <!-- 기존 자산 입력(부부/카테고리 다중 셀) + 입주 전 준비액·월별 저축액 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
                 <!-- 좌측(7칸): 기존 자산 입력 장부 (부부 구분 · 카테고리 다중 항목) -->
@@ -737,7 +735,7 @@
                         <div>
                             <span class="text-[11px] font-extrabold text-blue-600 uppercase">EXISTING ASSETS · COUPLE</span>
                             <h3 class="text-base sm:text-lg font-extrabold text-slate-900">💼 기존 보유 자산 입력 (부부 · 카테고리별)</h3>
-                            <p class="text-[11px] text-slate-500 mt-0.5">부부 명의와 자산 카테고리를 선택해 여러 항목을 추가할 수 있습니다. (부채·대출은 마이너스 또는 부채 카테고리로 입력)</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">부부 명의와 자산 카테고리를 선택해 여러 항목을 추가할 수 있습니다. (부채·대출은 차감 카테고리로 입력)</p>
                         </div>
                         <div class="text-right bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl">
                             <div class="text-[10px] font-bold text-[#0e6ca5]">현재 가용 순자산</div>
@@ -1201,7 +1199,7 @@
         // =========================================================================
         // 1. 데이터 정의 (분양가 · 발코니 · 가전 · 마감재 · 대출상품)
         // =========================================================================
-        const STORAGE_KEY = 'aptplan_godeok_84a_5tab_v4_newborn';
+        const STORAGE_KEY = 'aptplan_godeok_84a_5tab_v5_dedup_loan';
 
         const FLOOR_PRICES = [
             { id: 'standard', label: '기준층 (10층 이상)', total: 591300000, down1: 10000000, down2: 19600000, mid: 88600000, balance: 207300000 },
@@ -1410,9 +1408,9 @@
             }
 
             const saved = safeGetStorage(STORAGE_KEY)
+                || safeGetStorage('aptplan_godeok_84a_5tab_v4_newborn')
                 || safeGetStorage('aptplan_godeok_84a_5tab_v3')
-                || safeGetStorage('aptplan_godeok_84a_5tab_v2')
-                || safeGetStorage('aptplan_godeok_84a_5tab_v1');
+                || safeGetStorage('aptplan_godeok_84a_5tab_v2');
             if (saved) {
                 try {
                     const parsed = JSON.parse(saved);
@@ -2182,7 +2180,15 @@
 
             // 총 소요 자금 = 공급대금 + 세금·등기비 + 기록된 중도금 이자후불제
             const totalAllExpenses = grandSupplyTotal + totalTaxAndReg + recordedDeferredInterest;
-            const netEquityNeeded = Math.max(0, totalAllExpenses - state.loanAmount);
+
+            // [수정 핵심] 중도금 대출과 잔금대출을 중복 차감하지 않도록 처리
+            // 입주 시 잔금대출을 반영하면(applyMortgageToCash=true) 잔금대출 원금(state.loanAmount)을 기준으로 차감하고,
+            // 잔금대출을 빼고 중도금 대출만 실행 중이면 중도금 대출 원금(midBaseTotal)을 차감
+            const effectiveLoanDeduction = state.applyMortgageToCash
+                ? state.loanAmount
+                : (state.useLoan ? midBaseTotal : 0);
+
+            const netEquityNeeded = Math.max(0, totalAllExpenses - effectiveLoanDeduction);
 
             document.getElementById('monthly-payment-result').textContent = monthlyPayment.toLocaleString('ko-KR');
             document.getElementById('monthly-first-principal').textContent = formatKRW(firstPrincipal);
@@ -2193,12 +2199,9 @@
             const totalPaidAmount = state.paymentLogs.reduce((acc, cur) => acc + (Number(cur.amount) || 0), 0);
             const remainingTotal = Math.max(0, totalAllExpenses - totalPaidAmount);
 
-            const midLoanCoverage = state.useLoan ? midBaseTotal : 0;
-            const mortgageCoverage = state.applyMortgageToCash ? state.loanAmount : 0;
-            const cashNeededRemaining = Math.max(0, remainingTotal - midLoanCoverage - mortgageCoverage);
-
-            // 전체 총액 기준 대출 제외 실제 필요 현금
-            const actualCashNeededFromTotal = Math.max(0, totalAllExpenses - midLoanCoverage - mortgageCoverage);
+            // 이미 납부완료된 금액을 제외한 '남은 잔액'에서 대출 차감액을 뺌(단, 중복 차감 방지)
+            const cashNeededRemaining = Math.max(0, remainingTotal - effectiveLoanDeduction);
+            const actualCashNeededFromTotal = netEquityNeeded;
 
             const paidPct = totalAllExpenses > 0 ? Math.min(100, (totalPaidAmount / totalAllExpenses) * 100) : 0;
 
@@ -2232,9 +2235,6 @@
             document.getElementById('asset-owner-summary').textContent = `공동 ${formatMan(jointAssets)} · 아내 ${formatMan(wifeAssets)} · 남편 ${formatMan(husbandAssets)}`;
             renderAssetsList();
 
-            // 입주 전 준비 목표 금액 계산:
-            // 대출 제외 실제 필요 현금(남은 돈 기준)에서 현재 가용 순자산(아직 납부하지 않은 잔액에 충당할 기존 자산)을 차감
-            // 단, 이미 납부완료된 금액은 남은 돈(cashNeededRemaining)에서 이미 빠졌으므로, 가용 순자산만큼 추가 준비액에서 차감
             const ratioFactor = (state.preMoveInCashRatio || 100) / 100;
             const targetCashForPlan = Math.round(cashNeededRemaining * ratioFactor);
             const additionalNeeded = Math.max(0, targetCashForPlan - Math.max(0, netAssetsTotal));
@@ -2259,7 +2259,9 @@
             document.getElementById('home-cash-remain-label').textContent = `대출 제외 실제 필요 현금 (${prodObj.name} 반영)`;
             document.getElementById('home-cash-remain-amount').textContent = formatKRW(cashNeededRemaining);
             document.getElementById('home-cash-remain-sub').textContent =
-                `중도금대출 ${state.useLoan ? formatMan(midBaseTotal) : '0원'} + 잔금대출 ${state.applyMortgageToCash ? formatMan(state.loanAmount) : '0원'} 제외 기준`;
+                state.applyMortgageToCash
+                    ? `입주 잔금대출 ${formatMan(state.loanAmount)} 반영 (중도금대출과 중복 차감 방지)`
+                    : (state.useLoan ? `중도금대출 ${formatMan(midBaseTotal)} 반영 기준` : '대출 미반영 기준');
 
             document.getElementById('home-step1-cash').textContent = formatKRW(cashBeforeMoveIn);
             document.getElementById('home-step1-down1').textContent = formatKRW(down1Amount);
