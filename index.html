@@ -40,7 +40,7 @@
                 padding-bottom: 185px;
             }
             body:not(.tab-options-active) {
-                padding-bottom: 92px;
+                padding-bottom: 100px;
             }
         }
         ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -142,7 +142,7 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
 
         <!-- =====================================================================
-             [탭 1] 옵션 견적 (원본 index.html 정확한 분양가·발코니·가전·패키지 할인가 반영)
+             [탭 1] 옵션 견적
         ===================================================================== -->
         <section id="tab-options" class="tab-panel">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -353,7 +353,7 @@
         </section>
 
         <!-- =====================================================================
-             [탭 2] 납부 달력 · 스케줄 (계약금 1·2차 분할 + 부대비용 포함 + 진행률 바)
+             [탭 2] 납부 달력 · 스케줄
         ===================================================================== -->
         <section id="tab-schedule" class="tab-panel hidden space-y-5">
 
@@ -430,16 +430,16 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1">입금 날짜</label>
-                                <input type="date" id="custom-pay-date" class="w-full min-w-0 appearance-nonetext-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold focus:outline-none focus:border-[#3B82F6]">
+                                <input type="date" id="custom-pay-date" class="w-full min-w-0 appearance-none text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold focus:outline-none focus:border-[#3B82F6]">
                             </div>
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1">항목 구분</label>
                                 <select id="custom-pay-category" onchange="onCustomCategoryChange()" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold bg-white focus:outline-none focus:border-[#3B82F6]">
-                                    <option value="계약금 1차">계약금 1차 (1천만)</option>
-                                    <option value="계약금 2차">계약금 2차 (나머지)</option>
-                                    <option value="옵션 계약·중도금">옵션 계약·중도금 (10%)</option>
+                                    <option value="계약금 1차">계약금 1차 (아파트 1천만 + 확장 10%)</option>
+                                    <option value="계약금 2차">계약금 2차 (아파트 잔여 + 옵션 10%)</option>
+                                    <option value="중도금 1차 (확장·옵션 10%)">중도금 1차 (확장·옵션 10%)</option>
                                     <option value="중도금 자납">중도금 자납분</option>
-                                    <option value="잔금 납부">잔금 납부</option>
+                                    <option value="잔금 납부">잔금 납부 (분양가 + 확장·옵션 80%)</option>
                                     <option value="취득세 납부">취득세 납부 (부대비용)</option>
                                     <option value="등기·법무사비">등기·법무사비 (부대비용)</option>
                                     <option value="기타 부대비용">기타 부대비용 (이사/청소 등)</option>
@@ -450,7 +450,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1">입금 금액 (원)</label>
-                                <input type="number" id="custom-pay-amount" placeholder="예: 10000000" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-bold focus:outline-none focus:border-[#3B82F6]">
+                                <input type="number" id="custom-pay-amount" placeholder="예: 10510000" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-bold focus:outline-none focus:border-[#3B82F6]">
                             </div>
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1">메모 (선택)</label>
@@ -464,15 +464,89 @@
                     </div>
                 </div>
 
-                <!-- 우측: 회차별 현금 납부 체크리스트 & 납부 완료 장부 (7칸) -->
+                <!-- 우측: 항목별 계약금 요약 & 회차별 현금 납부 체크리스트 (7칸) -->
                 <div class="lg:col-span-7 space-y-4">
+
+                    <!-- 항목별 계약금 · 중도금 · 잔금 상세 내역표 (신규 추가) -->
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">📊 항목별 계약금 · 납부 비율 상세표</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">아파트값 · 발코니 확장비 · 유상옵션 각각의 계약금과 납부 금액입니다.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <!-- 1. 아파트 분양가 계약금 -->
+                            <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[11px] font-extrabold text-slate-700">① 아파트 분양가 (계약금 5%)</span>
+                                </div>
+                                <div id="breakdown-apt-down-total" class="text-sm font-black text-slate-900">29,600,000원</div>
+                                <div class="mt-2 pt-2 border-t border-slate-200/70 space-y-1 text-[11px] text-slate-600">
+                                    <div class="flex justify-between">
+                                        <span>· 1차 계약금 (정액)</span>
+                                        <span class="font-bold text-slate-800">10,000,000원</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>· 2차 계약금 (잔여)</span>
+                                        <span id="breakdown-apt-down2" class="font-bold text-slate-800">19,600,000원</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. 발코니 확장비 계약금 -->
+                            <div class="bg-sky-50/60 border border-sky-200/90 rounded-xl p-3">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[11px] font-extrabold text-[#0e6ca5]">② 발코니 확장비 (총 <span id="breakdown-bal-total">510만</span>)</span>
+                                </div>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-[11px] font-bold text-slate-500">계약금 10%:</span>
+                                    <span id="breakdown-bal-down10" class="text-sm font-black text-[#0e6ca5]">510,000원</span>
+                                </div>
+                                <div class="mt-2 pt-2 border-t border-sky-200/70 space-y-1 text-[11px] text-slate-600">
+                                    <div class="flex justify-between">
+                                        <span>· 1차 계약금 시 (10%)</span>
+                                        <span id="breakdown-bal-d1" class="font-bold text-slate-800">510,000원</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>· 중도금1차 / 잔금</span>
+                                        <span id="breakdown-bal-rest" class="font-bold text-slate-800">51만 / 408만</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. 유상옵션 계약금 -->
+                            <div class="bg-indigo-50/50 border border-indigo-200/80 rounded-xl p-3">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[11px] font-extrabold text-indigo-800">③ 유상옵션 (총 <span id="breakdown-opt-total">0원</span>)</span>
+                                </div>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-[11px] font-bold text-slate-500">계약금 10%:</span>
+                                    <span id="breakdown-opt-down10" class="text-sm font-black text-indigo-700">0원</span>
+                                </div>
+                                <div class="mt-2 pt-2 border-t border-indigo-200/70 space-y-1 text-[11px] text-slate-600">
+                                    <div class="flex justify-between">
+                                        <span>· 2차 계약금 시 (10%)</span>
+                                        <span id="breakdown-opt-d2" class="font-bold text-slate-800">0원</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>· 중도금1차 / 잔금</span>
+                                        <span id="breakdown-opt-rest" class="font-bold text-slate-800">0원 / 0원</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 회차별 현금 납부 체크리스트 -->
                     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
                         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
                             <div>
-                                <h3 class="text-base font-extrabold text-slate-900">회차별 현금 납부 체크리스트 (분양가 + 확장/옵션 + 부대비용)</h3>
+                                <h3 class="text-base font-extrabold text-slate-900">회차별 현금 납부 체크리스트</h3>
                                 <p class="text-[11px] text-slate-500">체크박스를 누르면 왼쪽에 선택된 날짜로 즉시 '납부 완료' 처리됩니다.</p>
                             </div>
-                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl shrink-0">
+                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl shrink-0 self-start sm:self-auto">
                                 <input type="checkbox" id="loan-toggle" checked onchange="recalculateAll()" class="w-4 h-4 accent-[#0e6ca5] rounded">
                                 <span class="text-xs font-bold text-slate-700">중도금(60%) 대출 실행</span>
                             </label>
@@ -493,7 +567,7 @@
                             </div>
                         </div>
 
-                        <div id="payment-schedule-list" class="space-y-2"></div>
+                        <div id="payment-schedule-list" class="space-y-3"></div>
                     </div>
 
                     <!-- 납부 완료 기록 장부 -->
@@ -548,13 +622,22 @@
                             <span class="text-[11px] font-extrabold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">1단계 · 입주 전 계약~중도</span>
                             <button type="button" onclick="switchTab('schedule')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">달력·체크 →</button>
                         </div>
-                        <div class="text-sm font-bold text-slate-700">입주 전 필요 현금 (계약금+옵션1·2차)</div>
+                        <div class="text-sm font-bold text-slate-700">입주 전 필요 현금 (계약금+확장·옵션 20%)</div>
                         <div id="home-step1-cash" class="text-2xl font-black text-slate-900 mt-1">30,620,000원</div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
-                        <div class="flex justify-between"><span>계약금 1차 (정액)</span><span class="font-semibold text-slate-700">10,000,000원</span></div>
-                        <div class="flex justify-between"><span>계약금 2차 (나머지)</span><span id="home-step1-down2" class="font-semibold text-slate-700">19,600,000원</span></div>
-                        <div class="flex justify-between"><span>확장·옵션 계약/중도(20%)</span><span id="home-step1-opt20" class="font-semibold text-blue-600">1,020,000원</span></div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
+                        <div class="flex justify-between">
+                            <span>계약금 1차 (아파트1천만 + 확장10%)</span>
+                            <span id="home-step1-down1" class="font-semibold text-slate-700">10,510,000원</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>계약금 2차 (아파트잔여 + 옵션10%)</span>
+                            <span id="home-step1-down2" class="font-semibold text-slate-700">19,600,000원</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>중도금 1차 시 (확장·옵션 중도 10%)</span>
+                            <span id="home-step1-opt10" class="font-semibold text-blue-600">510,000원</span>
+                        </div>
                     </div>
                 </div>
 
@@ -568,8 +651,8 @@
                         <div class="text-sm font-bold text-slate-700">입주 시 총 필요 자금 (잔금+세금+이자)</div>
                         <div id="home-step2-cash" class="text-2xl font-black text-[#0e6ca5] mt-1">217,190,400원</div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
-                        <div class="flex justify-between"><span>분양가 잔금 + 옵션 80%</span><span id="home-step2-bal" class="font-semibold text-slate-700">211,380,000원</span></div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
+                        <div class="flex justify-between"><span>분양가 잔금 + 확장·옵션 80%</span><span id="home-step2-bal" class="font-semibold text-slate-700">211,380,000원</span></div>
                         <div class="flex justify-between"><span>취득세 + 등기부대비용</span><span id="home-step2-tax" class="font-semibold text-slate-700">5,810,400원</span></div>
                         <div class="flex justify-between"><span>중도금 대출 예상 이자</span><span id="home-step2-midint" class="font-semibold text-slate-700">0원</span></div>
                     </div>
@@ -585,7 +668,7 @@
                         <div class="text-sm font-bold text-slate-700">예상 월 대출 원리금 상환액</div>
                         <div id="home-step3-monthly" class="text-2xl font-black text-slate-900 mt-1">1,432,246원<span class="text-xs font-semibold text-slate-500"> /월</span></div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
                         <div class="flex justify-between"><span>설정 대출 원금</span><span id="home-step3-principal" class="font-semibold text-slate-700">300,000,000원</span></div>
                         <div class="flex justify-between"><span>적용 금리 · 기간</span><span id="home-step3-terms" class="font-semibold text-slate-700">연 4.0% · 30년</span></div>
                         <div class="flex justify-between"><span>총 필요 자기자본(대출 제외)</span><span id="home-step3-netcash" class="font-extrabold text-[#0e6ca5]">302,210,400원</span></div>
@@ -904,9 +987,9 @@
         })();
 
         // =========================================================================
-        // 1. 원본 index.html 기준 정확한 데이터 정의 (분양가 · 발코니 · 가전 · 마감재)
+        // 1. 데이터 정의 (분양가 · 발코니 · 가전 · 마감재)
         // =========================================================================
-        const STORAGE_KEY = 'aptplan_godeok_84a_5tab_v1';
+        const STORAGE_KEY = 'aptplan_godeok_84a_5tab_v2';
 
         const FLOOR_PRICES = [
             { id: 'standard', label: '기준층 (10층 이상)', total: 591300000, down1: 10000000, down2: 19600000, mid: 88600000, balance: 207300000 },
@@ -1013,7 +1096,7 @@
         ];
 
         // =========================================================================
-        // 2. 상태 관리 및 안전한 localStorage 래퍼 (뷰어 앱 차단 대비)
+        // 2. 상태 관리 및 안전한 localStorage 래퍼
         // =========================================================================
         const todayObj = new Date();
         const todayISO = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}-${String(todayObj.getDate()).padStart(2, '0')}`;
@@ -1076,7 +1159,7 @@
                 } catch (e) {}
             }
 
-            const saved = safeGetStorage(STORAGE_KEY);
+            const saved = safeGetStorage(STORAGE_KEY) || safeGetStorage('aptplan_godeok_84a_5tab_v1');
             if (saved) {
                 try {
                     const parsed = JSON.parse(saved);
@@ -1174,7 +1257,6 @@
                 </button>
             `).join('');
 
-            // 발코니 확장 라인 카드 동기화
             const specialCard = document.getElementById('line-special-card');
             const normalCard = document.getElementById('line-normal-card');
             document.querySelectorAll('input[name="balconyLine"]').forEach(r => {
@@ -1483,28 +1565,157 @@
                 discRow.classList.add('hidden');
             }
 
-            // [탭 2] 회차별 납부 체크리스트 (원본 일정 + 줍줍 계약금 분할 + 부대비용)
+            // =====================================================================
+            // [탭 2] 항목별 계약금/중도금/잔금 분리 계산
+            // - 계약금 1차: 아파트 1차 계약금(1,000만) + 확장비 10%
+            // - 계약금 2차: 아파트 잔여 계약금(down2) + 유상옵션 10%
+            // - 중도금 1차: 분양가 중도금(15%) + 확장비 10% + 유상옵션 10%
+            // - 잔금: 분양가 잔금(35%) + 확장비 80% + 유상옵션 80%
+            // =====================================================================
             state.useLoan = document.getElementById('loan-toggle').checked;
-            const extraTotal = state.balconyPrice + finalOptionTotal;
-            const extra10 = Math.round(extraTotal * 0.1);
-            const extra80 = extraTotal - (extra10 * 2);
+
+            const bal10 = Math.round(state.balconyPrice * 0.1);
+            const bal80 = state.balconyPrice - (bal10 * 2);
+
+            const opt10 = Math.round(finalOptionTotal * 0.1);
+            const opt80 = finalOptionTotal - (opt10 * 2);
+
+            const down1Amount = floorObj.down1 + bal10;
+            const down2Amount = floorObj.down2 + opt10;
+            const mid1Extra = bal10 + opt10;
+            const balanceAmount = floorObj.balance + bal80 + opt80;
+
+            // 항목별 계약금 요약표 업데이트
+            document.getElementById('breakdown-apt-down-total').textContent = formatKRW(floorObj.down1 + floorObj.down2);
+            document.getElementById('breakdown-apt-down2').textContent = formatKRW(floorObj.down2);
+
+            document.getElementById('breakdown-bal-total').textContent = formatMan(state.balconyPrice) + '원';
+            document.getElementById('breakdown-bal-down10').textContent = formatKRW(bal10);
+            document.getElementById('breakdown-bal-d1').textContent = formatKRW(bal10);
+            document.getElementById('breakdown-bal-rest').textContent = `${formatMan(bal10)} / ${formatMan(bal80)}`;
+
+            document.getElementById('breakdown-opt-total').textContent = formatKRW(finalOptionTotal);
+            document.getElementById('breakdown-opt-down10').textContent = formatKRW(opt10);
+            document.getElementById('breakdown-opt-d2').textContent = formatKRW(opt10);
+            document.getElementById('breakdown-opt-rest').textContent = `${formatMan(opt10)} / ${formatMan(opt80)}`;
 
             const scheduleSlots = [
-                { id: 'down1', name: '계약금 1차 (정액 1천만 + 옵션 10%)', defaultDate: todayISO, displayDate: '계약 시 (직접 입력 가능)', amount: floorObj.down1 + extra10, isMid: false, note: `분양가 1,000만 + 확장/옵션 10%(${formatMan(extra10)})` },
-                { id: 'down2', name: '계약금 2차 (나머지 계약금)', defaultDate: '2027-02-11', displayDate: '2027.02.11 (직접 입력 가능)', amount: floorObj.down2, isMid: false, note: '분양가 계약금 잔여분' },
-                { id: 'mid1', name: '중도금 1차 (+ 옵션 중도금 10%)', defaultDate: '2027-06-10', displayDate: '2027.06.10', baseMid: floorObj.mid, extraMid: extra10, amount: floorObj.mid + extra10, isMid: true, monthsToMoveIn: 23, note: `분양가 중도금(${formatMan(floorObj.mid)}) + 옵션 10%(${formatMan(extra10)})` },
-                { id: 'mid2', name: '중도금 2차', defaultDate: '2027-10-12', displayDate: '2027.10.12', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 19, note: '분양가 중도금 2회차' },
-                { id: 'mid3', name: '중도금 3차', defaultDate: '2028-03-10', displayDate: '2028.03.10', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 14, note: '분양가 중도금 3회차' },
-                { id: 'mid4', name: '중도금 4차', defaultDate: '2028-09-11', displayDate: '2028.09.11', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 8, note: '분양가 중도금 4회차' },
-                { id: 'final', name: '잔금 (분양가 잔금 + 옵션 80%)', defaultDate: '2029-05-15', displayDate: '2029.05 (예정)', amount: floorObj.balance + extra80, isMid: false, note: `분양가 잔금(${formatMan(floorObj.balance)}) + 옵션 80%(${formatMan(extra80)})` },
-                { id: 'tax_reg', name: '취득세 · 등기 부대비용', defaultDate: '2029-05-15', displayDate: '입주 시점 (직접 입력 가능)', amount: totalTaxAndReg, isMid: false, note: '취득세 + 지방교육세 + 등기비' }
+                {
+                    id: 'down1',
+                    name: '계약금 1차 (아파트 1천만 + 확장 10%)',
+                    defaultDate: todayISO,
+                    displayDate: '계약 시 (직접 입력 가능)',
+                    amount: down1Amount,
+                    isMid: false,
+                    details: [
+                        { label: '아파트 1차', val: formatKRW(floorObj.down1) },
+                        { label: '확장비 10%', val: formatKRW(bal10) },
+                        { label: '유상옵션', val: '0원 (2차 시 납부)' }
+                    ]
+                },
+                {
+                    id: 'down2',
+                    name: '계약금 2차 (아파트 잔여 + 옵션 10%)',
+                    defaultDate: '2027-02-11',
+                    displayDate: '2027.02.11 (직접 입력 가능)',
+                    amount: down2Amount,
+                    isMid: false,
+                    details: [
+                        { label: '아파트 2차', val: formatKRW(floorObj.down2) },
+                        { label: '확장비', val: '0원 (1차 기납부)' },
+                        { label: '유상옵션 10%', val: formatKRW(opt10) }
+                    ]
+                },
+                {
+                    id: 'mid1',
+                    name: '중도금 1차 (확장·옵션 중도금 10%)',
+                    defaultDate: '2027-06-10',
+                    displayDate: '2027.06.10',
+                    baseMid: floorObj.mid,
+                    extraMid: mid1Extra,
+                    amount: floorObj.mid + mid1Extra,
+                    isMid: true,
+                    monthsToMoveIn: 23,
+                    details: [
+                        { label: '분양가 중도금(15%)', val: formatKRW(floorObj.mid) },
+                        { label: '확장비 10%', val: formatKRW(bal10) },
+                        { label: '유상옵션 10%', val: formatKRW(opt10) }
+                    ]
+                },
+                {
+                    id: 'mid2',
+                    name: '중도금 2차',
+                    defaultDate: '2027-10-12',
+                    displayDate: '2027.10.12',
+                    baseMid: floorObj.mid,
+                    extraMid: 0,
+                    amount: floorObj.mid,
+                    isMid: true,
+                    monthsToMoveIn: 19,
+                    details: [
+                        { label: '분양가 중도금(15%)', val: formatKRW(floorObj.mid) }
+                    ]
+                },
+                {
+                    id: 'mid3',
+                    name: '중도금 3차',
+                    defaultDate: '2028-03-10',
+                    displayDate: '2028.03.10',
+                    baseMid: floorObj.mid,
+                    extraMid: 0,
+                    amount: floorObj.mid,
+                    isMid: true,
+                    monthsToMoveIn: 14,
+                    details: [
+                        { label: '분양가 중도금(15%)', val: formatKRW(floorObj.mid) }
+                    ]
+                },
+                {
+                    id: 'mid4',
+                    name: '중도금 4차',
+                    defaultDate: '2028-09-11',
+                    displayDate: '2028.09.11',
+                    baseMid: floorObj.mid,
+                    extraMid: 0,
+                    amount: floorObj.mid,
+                    isMid: true,
+                    monthsToMoveIn: 8,
+                    details: [
+                        { label: '분양가 중도금(15%)', val: formatKRW(floorObj.mid) }
+                    ]
+                },
+                {
+                    id: 'final',
+                    name: '잔금 (분양가 잔금 + 확장·옵션 80%)',
+                    defaultDate: '2029-05-15',
+                    displayDate: '2029.05 (예정)',
+                    amount: balanceAmount,
+                    isMid: false,
+                    details: [
+                        { label: '분양가 잔금(35%)', val: formatKRW(floorObj.balance) },
+                        { label: '확장비 80%', val: formatKRW(bal80) },
+                        { label: '유상옵션 80%', val: formatKRW(opt80) }
+                    ]
+                },
+                {
+                    id: 'tax_reg',
+                    name: '취득세 · 등기 부대비용',
+                    defaultDate: '2029-05-15',
+                    displayDate: '입주 시점 (직접 입력 가능)',
+                    amount: totalTaxAndReg,
+                    isMid: false,
+                    details: [
+                        { label: '취득세+지방교육세', val: formatKRW(mainTaxAfterDiscount + eduTax) },
+                        { label: '등기 부대비용', val: formatKRW(regCost) }
+                    ]
+                }
             ];
             window.__CURRENT_SLOTS__ = scheduleSlots;
 
             const midBaseTotal = floorObj.mid * 4;
-            let cashBeforeMoveIn = floorObj.down1 + floorObj.down2 + (extra10 * 2);
+            let cashBeforeMoveIn = down1Amount + down2Amount + mid1Extra;
             if (!state.useLoan) cashBeforeMoveIn += midBaseTotal;
-            const cashAtMoveIn = floorObj.balance + extra80;
+            const cashAtMoveIn = balanceAmount;
 
             document.getElementById('sched-before-cash').textContent = formatKRW(cashBeforeMoveIn);
             document.getElementById('sched-movein-cash').textContent = formatKRW(cashAtMoveIn);
@@ -1517,26 +1728,38 @@
                 const linkedLog = state.paymentLogs.find(l => l.linkedSlotId === slot.id);
                 const isPaid = !!linkedLog;
 
+                const detailPills = (slot.details || []).map(d => `
+                    <div class="flex items-center justify-between text-[11px] bg-white/85 px-2.5 py-1 rounded-lg border border-slate-200/70">
+                        <span class="text-slate-500 font-medium">${d.label}</span>
+                        <span class="font-bold text-slate-800">${d.val}</span>
+                    </div>
+                `).join('');
+
                 return `
-                    <div class="flex items-center justify-between gap-2.5 p-3 rounded-xl border ${isPaid ? 'border-emerald-300 bg-emerald-50/50' : (slot.id === 'final' ? 'border-blue-200 bg-blue-50/40' : 'border-slate-200/80 bg-slate-50/60')} transition">
-                        <div class="flex items-start gap-2.5 min-w-0">
-                            <input type="checkbox" ${isPaid ? 'checked' : ''} onchange="toggleSlotPaid('${slot.id}')" class="mt-1 w-4 h-4 accent-[#0e6ca5] rounded cursor-pointer shrink-0">
-                            <div class="min-w-0">
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <span class="text-xs font-extrabold ${isPaid ? 'line-through text-slate-400' : 'text-slate-900'}">${slot.name}</span>
-                                    ${isPaid
-                                        ? `<span class="text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">✓ ${linkedLog.date} 입금완료</span>`
-                                        : `<span class="text-[10px] font-bold text-slate-500 bg-white px-1.5 py-0.5 rounded border border-slate-200">${slot.displayDate}</span>`
-                                    }
+                    <div class="p-3.5 sm:p-4 rounded-xl border ${isPaid ? 'border-emerald-300 bg-emerald-50/50' : (slot.id === 'final' ? 'border-blue-200 bg-blue-50/40' : 'border-slate-200/80 bg-slate-50/60')} transition space-y-2.5">
+                        <div class="flex items-start justify-between gap-2.5">
+                            <div class="flex items-start gap-2.5">
+                                <input type="checkbox" ${isPaid ? 'checked' : ''} onchange="toggleSlotPaid('${slot.id}')" class="mt-1 w-4 h-4 accent-[#0e6ca5] rounded cursor-pointer shrink-0">
+                                <div>
+                                    <div class="text-xs sm:text-sm font-extrabold break-keep leading-snug ${isPaid ? 'line-through text-slate-400' : 'text-slate-900'}">${slot.name}</div>
+                                    <div class="mt-1">
+                                        ${isPaid
+                                            ? `<span class="inline-block text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">✓ ${linkedLog.date} 입금완료</span>`
+                                            : `<span class="inline-block text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">${slot.displayDate}</span>`
+                                        }
+                                    </div>
                                 </div>
-                                <div class="text-[11px] text-slate-500 mt-0.5 truncate">${slot.note}</div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-[10px] font-semibold text-slate-400">${isPaid ? '실제 납부액' : '필요 현금'}</div>
+                                <div class="text-sm sm:text-base font-black ${isPaid ? 'text-emerald-700' : (myCash === 0 ? 'text-blue-600' : 'text-slate-900')}">
+                                    ${isPaid ? formatKRW(linkedLog.amount) : (myCash === 0 ? '대출 실행 (0원)' : formatKRW(myCash))}
+                                </div>
                             </div>
                         </div>
-                        <div class="text-right shrink-0">
-                            <div class="text-[10px] font-semibold text-slate-400">${isPaid ? '실제 납부액' : '필요 현금'}</div>
-                            <div class="text-xs sm:text-sm font-black ${isPaid ? 'text-emerald-700' : (myCash === 0 ? 'text-blue-600' : 'text-slate-900')}">
-                                ${isPaid ? formatKRW(linkedLog.amount) : (myCash === 0 ? '대출 실행 (0원)' : formatKRW(myCash))}
-                            </div>
+
+                        <div class="pl-6 grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                            ${detailPills}
                         </div>
                     </div>
                 `;
@@ -1617,8 +1840,9 @@
             document.getElementById('home-remain-amount').textContent = formatKRW(remainingTotal);
 
             document.getElementById('home-step1-cash').textContent = formatKRW(cashBeforeMoveIn);
-            document.getElementById('home-step1-down2').textContent = formatKRW(floorObj.down2);
-            document.getElementById('home-step1-opt20').textContent = formatKRW(extra10 * 2);
+            document.getElementById('home-step1-down1').textContent = formatKRW(down1Amount);
+            document.getElementById('home-step1-down2').textContent = formatKRW(down2Amount);
+            document.getElementById('home-step1-opt10').textContent = formatKRW(mid1Extra);
 
             const moveInTotalCash = cashAtMoveIn + totalTaxAndReg + midTotalInterest;
             document.getElementById('home-step2-cash').textContent = formatKRW(moveInTotalCash);
@@ -1681,6 +1905,12 @@
             } else if (cat === '계약금 2차') {
                 const s2 = slots.find(s => s.id === 'down2');
                 if (s2) amtInput.value = s2.amount;
+            } else if (cat === '중도금 1차 (확장·옵션 10%)') {
+                const sm1 = slots.find(s => s.id === 'mid1');
+                if (sm1) amtInput.value = state.useLoan ? sm1.extraMid : sm1.amount;
+            } else if (cat === '잔금 납부') {
+                const sf = slots.find(s => s.id === 'final');
+                if (sf) amtInput.value = sf.amount;
             } else if (cat === '취득세 납부') {
                 const st = slots.find(s => s.id === 'tax_reg');
                 if (st) amtInput.value = st.amount;
@@ -1701,6 +1931,8 @@
             let linkedSlotId = null;
             if (catVal === '계약금 1차' && !state.paymentLogs.some(l => l.linkedSlotId === 'down1')) linkedSlotId = 'down1';
             if (catVal === '계약금 2차' && !state.paymentLogs.some(l => l.linkedSlotId === 'down2')) linkedSlotId = 'down2';
+            if (catVal === '중도금 1차 (확장·옵션 10%)' && !state.paymentLogs.some(l => l.linkedSlotId === 'mid1')) linkedSlotId = 'mid1';
+            if (catVal === '잔금 납부' && !state.paymentLogs.some(l => l.linkedSlotId === 'final')) linkedSlotId = 'final';
             if (catVal === '취득세 납부' && !state.paymentLogs.some(l => l.linkedSlotId === 'tax_reg')) linkedSlotId = 'tax_reg';
 
             state.paymentLogs.push({
@@ -1739,11 +1971,11 @@
             container.innerHTML = sorted.map(log => `
                 <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/90 rounded-xl px-3.5 py-2.5">
                     <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             <span class="text-[11px] font-extrabold bg-[#0e6ca5] text-white px-2 py-0.5 rounded-md">${log.date}</span>
-                            <span class="text-xs font-extrabold text-slate-900 truncate">${log.category}</span>
+                            <span class="text-xs font-extrabold text-slate-900">${log.category}</span>
                         </div>
-                        <div class="text-[11px] text-slate-500 mt-0.5 truncate">${log.memo}</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5 break-keep">${log.memo}</div>
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0">
                         <span class="text-xs sm:text-sm font-black text-emerald-700">${formatKRW(log.amount)}</span>
@@ -1815,17 +2047,17 @@
             const items = [];
             monthPaidLogs.forEach(l => {
                 items.push(`
-                    <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
-                        <span class="font-extrabold text-emerald-800">✅ ${l.date} · ${l.category}</span>
-                        <span class="text-[11px] font-black text-emerald-700">${formatKRW(l.amount)}</span>
+                    <div class="flex items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">
+                        <span class="font-extrabold text-emerald-800 break-keep">✅ ${l.date} · ${l.category}</span>
+                        <span class="text-[11px] font-black text-emerald-700 shrink-0">${formatKRW(l.amount)}</span>
                     </div>
                 `);
             });
             monthPlanned.forEach(p => {
                 items.push(`
-                    <div class="flex items-center justify-between bg-blue-50/80 border border-blue-200 rounded-lg px-3 py-2">
-                        <span class="font-extrabold text-[#0e6ca5]">📌 ${p.defaultDate} · ${p.name.split(' (')[0]}</span>
-                        <span class="text-[11px] font-bold text-slate-600">예정일</span>
+                    <div class="flex items-center justify-between gap-2 bg-blue-50/80 border border-blue-200 rounded-lg px-3 py-2">
+                        <span class="font-extrabold text-[#0e6ca5] break-keep">📌 ${p.defaultDate} · ${p.name.split(' (')[0]}</span>
+                        <span class="text-[11px] font-bold text-slate-600 shrink-0">예정일</span>
                     </div>
                 `);
             });
