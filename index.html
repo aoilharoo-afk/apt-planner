@@ -432,20 +432,20 @@
                         </div>
 
                         <div class="space-y-2 mb-4">
-                            <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
-                                <span class="text-xs font-bold text-slate-600 shrink-0">입주 전 필요 현금</span>
+                            <div class="flex items-center justify-between gap-3 bg-sky-50/80 border border-sky-200/80 rounded-xl px-3.5 py-2.5">
+    
+                                <span class="text-xs font-bold text-slate-700 shrink-0">입주 전 필요 현금</span>
                                 <span id="sched-before-cash" class="text-xs sm:text-sm font-black text-slate-900 tabular-nums whitespace-nowrap">30,620,000원</span>
-                            </div>
-                            <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
-                                <span class="text-xs font-bold text-slate-600 shrink-0">입주 시 잔금 (29.05)</span>
+                                </div>
+                            <div class="flex items-center justify-between gap-3 bg-sky-50/80 border border-sky-200/80 rounded-xl px-3.5 py-2.5">
+                                <span class="text-xs font-bold text-slate-700 shrink-0">입주 시 잔금 (29.05)</span>
                                 <span id="sched-movein-cash" class="text-xs sm:text-sm font-black text-slate-900 tabular-nums whitespace-nowrap">211,380,000원</span>
                             </div>
-                            <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
-                                <span class="text-xs font-bold text-slate-600 shrink-0">세금·등기+추가부대비</span>
+                            <div class="flex items-center justify-between gap-3 bg-sky-50/80 border border-sky-200/80 rounded-xl px-3.5 py-2.5">
+                                <span class="text-xs font-bold text-slate-700 shrink-0">세금·등기+추가부대비</span>
                                 <span id="sched-tax-cash" class="text-xs sm:text-sm font-black text-slate-900 tabular-nums whitespace-nowrap">5,810,400원</span>
                             </div>
                         </div>
-
                         <div id="payment-schedule-list" class="space-y-3"></div>
                     </div>
 
@@ -1649,7 +1649,19 @@
                 { id: 'mid4', name: '중도금 4차', defaultDate: '2028-09-11', displayDate: '2028.09.11', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 8, details: [{ label: '분양가 중도금', val: formatKRW(floorObj.mid) }] },
                 { id: 'final', name: '잔금 (분양가 잔금 + 확장·옵션 80%)', defaultDate: '2029-05-15', displayDate: '2029.05 (예정)', amount: balanceAmount, isMid: false, details: [{ label: '분양가 잔금', val: formatKRW(floorObj.balance) }, { label: '확장·옵션 80%', val: formatKRW(bal80 + opt80) }] },
                 { id: 'deferred_interest', name: '중도금 이자후불제 (예상 예산)', defaultDate: '2029-05-15', displayDate: '입주 시점 (후불제)', amount: Math.round((floorObj.mid * 4) * (state.midRate / 100) * (15.75 / 12)), isMid: false, details: [{ label: '예상 누적 이자', val: formatKRW(Math.round((floorObj.mid * 4) * (state.midRate / 100) * (15.75 / 12))) }, { label: '현재 기록됨', val: formatKRW(recordedDeferredInterest) }, { label: '예상 잔여', val: formatKRW(Math.max(0, Math.round((floorObj.mid * 4) * (state.midRate / 100) * (15.75 / 12)) - recordedDeferredInterest)) }] },
-                { id: 'tax_reg', name: '취득세 · 등기 부대비용 (기본 예산)', defaultDate: '2029-05-15', displayDate: '입주 시점', amount: mainTaxAfterDiscount + eduTax + regCost, isMid: false, details: [{ label: '취득·교육세', val: formatKRW(mainTaxAfterDiscount + eduTax) }, { label: '등기 부대비용', val: formatKRW(regCost) }] }
+                {
+                    id: 'tax_reg',
+                    name: '취득세 · 등기 · 인지세 부대비용',
+                    defaultDate: '2029-05-15',
+                    displayDate: '입주 시점',
+                    amount: mainTaxAfterDiscount + eduTax + regCost + totalStampCost,
+                    isMid: false,
+                    details: [
+                        { label: '취득·교육세', val: formatKRW(mainTaxAfterDiscount + eduTax) },
+                        { label: '등기 부대비용', val: formatKRW(regCost) },
+                        { label: '인지세 합계', val: formatKRW(totalStampCost) }
+                    ]
+                }
             ];
 
             window.__CURRENT_SLOTS__ = scheduleSlots;
@@ -1684,7 +1696,7 @@
                 const statusBadgeHTML = isPaid
                     ? `<span class="inline-block text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">✓ ${linkedLog ? linkedLog.date : ''} 입금완료</span>`
                     : (isPartial
-                        ? `<span class="inline-block text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full">⏳ 납부중 (${formatKRW(paySumInfo.paidSum)} / ${formatKRW(paySumInfo.targetAmt)})</span>`
+                        ? `<span class="inline-block text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full">⏳ 납부중</span>`
                         : `<span class="inline-block text-[10px] font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">${slot.displayDate}</span>`);
 
                 const amountLabelHTML = isPaid
@@ -1700,6 +1712,10 @@
                 const amountColorClass = isPaid
                     ? 'text-emerald-700'
                     : (isPartial ? 'text-amber-700' : (myCash === 0 ? 'text-blue-600' : 'text-slate-900'));
+
+                const remainSubHTML = isPartial
+                    ? `<div class="text-[11px] font-bold text-slate-500 mt-0.5">남은 금액 ${formatKRW(Math.max(0, paySumInfo.targetAmt - paySumInfo.paidSum))}</div>`
+                    : '';
 
                 return `
                     <div class="p-3.5 rounded-xl border ${isPaid ? 'border-emerald-300 bg-emerald-50/50' : (isPartial ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200/80 bg-slate-50/60')} transition space-y-2">
@@ -1926,6 +1942,7 @@ const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
             if (cat.includes('중도금 1차')) return 'mid1';
             if (cat.includes('잔금')) return 'final';
             if (cat.includes('이자후불제')) return 'deferred_interest';
+            if (cat.includes('세금 납부') || cat.includes('등기·법무사비')) return 'tax_reg';
             return null;
         }
 
