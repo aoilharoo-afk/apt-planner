@@ -376,12 +376,12 @@
                                     <option value="계약금 1차">계약금 1차 (아파트 1천만 + 확장 10%)</option>
                                     <option value="계약금 2차">계약금 2차 (아파트 잔여 + 옵션 10%)</option>
                                     <option value="중도금 1차 (확장·옵션 10%)">중도금 1차 (확장·옵션 10%)</option>
-                                    <option value="중도금 이자후불제">중도금 이자후불제 이자 (필요현금 합산)</option>
                                     <option value="중도금 자납분">중도금 자납분</option>
+                                    <option value="중도금 이자후불제">중도금 이자후불제 이자</option>
                                     <option value="잔금 납부">잔금 납부 (분양가 + 확장·옵션 80%)</option>
-                                    <option value="세금 납부">세금 납부 (취득세·지방교육세·인지세 등 / 기본 예산 차감)</option>
-                                    <option value="등기·법무사비">등기·법무사비 (기본 등기예산 차감)</option>
-                                    <option value="예산 외 비용">예산 외 비용 (예산에 없던 지출 · 총액 합산)</option>
+                                    <option value="세금 납부">세금 납부 (취득세·지방교육세·인지세 등)</option>
+                                    <option value="등기·법무사비">등기·법무사비</option>
+                                    <option value="예산 외 비용">예산 외 비용</option>
                                 </select>
                             </div>
                         </div>
@@ -1559,7 +1559,7 @@
                     rowClass: 'bg-white'
                 },
                 {
-                    stage: state.useLoan ? '중도금 (현금분)' : '중도금 (4회 합계)',
+                    stage: state.useLoan ? '중도금' : '중도금',
                     apt: state.useLoan ? 0 : midAptTotal,
                     bal: midBalTotal,
                     opt: midOptTotal,
@@ -1567,7 +1567,7 @@
                     rowClass: 'bg-sky-50/40'
                 },
                 {
-                    stage: '잔금 (입주 시)',
+                    stage: '잔금',
                     apt: floorObj.balance,
                     bal: bal80,
                     opt: opt80,
