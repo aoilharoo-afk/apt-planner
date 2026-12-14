@@ -2032,17 +2032,6 @@
             const isDeferred = (catVal === '중도금 이자후불제');
             const isUnbudgeted = (catVal === '예산 외 비용');
 
-            function addCustomPaymentLog() {
-            const dateVal = document.getElementById('custom-pay-date').value || todayISO;
-            const catVal = document.getElementById('custom-pay-category').value;
-            const amtVal = parseInt(document.getElementById('custom-pay-amount').value, 10);
-            const memoVal = document.getElementById('custom-pay-memo').value.trim();
-
-            if (!amtVal || amtVal <= 0) { showToast('금액을 정확히 입력해 주세요!'); return; }
-
-            const isDeferred = (catVal === '중도금 이자후불제');
-            const isUnbudgeted = (catVal === '예산 외 비용');
-
             let matchedSlotId = null;
             if (catVal === '계약금 1차') matchedSlotId = 'down1';
             else if (catVal === '계약금 2차') matchedSlotId = 'down2';
