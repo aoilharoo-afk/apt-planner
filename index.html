@@ -1878,7 +1878,7 @@
             document.getElementById('paid-progress-bar').style.width = `${paidPct}%`;
             document.getElementById('ledger-total-badge').textContent = `총 ${formatKRW(totalPaidAmount)} 기록됨`;
 
-            const extraSumAll = effectiveAdditionalCostInTotal + unbudgetedExtraTotal + recordedDeferredInterest;
+            const extraSumAll = unbudgetedExtraTotal + recordedDeferredInterest;
             const defBadge = document.getElementById('ledger-deferred-badge');
             if (extraSumAll > 0) {
                 defBadge.textContent = `추가부대비·예산외·이자 ${formatKRW(extraSumAll)} 반영됨`;
