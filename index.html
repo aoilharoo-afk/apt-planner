@@ -1678,9 +1678,10 @@
                 { id: 'mid3', name: '중도금 3차', defaultDate: '2028-03-10', displayDate: '2028.03.10', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 14, details: [{ label: '분양가 중도금', val: formatKRW(floorObj.mid) }] },
                 { id: 'mid4', name: '중도금 4차', defaultDate: '2028-09-11', displayDate: '2028.09.11', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 8, details: [{ label: '분양가 중도금', val: formatKRW(floorObj.mid) }] },
                 { id: 'final', name: '잔금 (분양가 잔금 + 확장·옵션 80%)', defaultDate: '2029-05-15', displayDate: '2029.05 (예정)', amount: balanceAmount, isMid: false, details: [{ label: '분양가 잔금', val: formatKRW(floorObj.balance) }, { label: '확장·옵션 80%', val: formatKRW(bal80 + opt80) }] },
-                { id: 'deferred_interest', name: '중도금 이자후불제 (예상 예산)', defaultDate: '2029-05-15', displayDate: '입주 시점 (후불제)', amount: expectedDeferredBudget, isMid: false, details: [{ label: '예상 누적 이자', val: formatKRW(expectedDeferredBudget) }, { label: '현재 기록됨', val: formatKRW(recordedDeferredInterest) }, { label: '예상 잔여', val: formatKRW(remainingDeferredBudget) }] },
+                { id: 'deferred_interest', name: '중도금 이자후불제 (예상 예산)', defaultDate: '2029-05-15', displayDate: '입주 시점 (후불제)', amount: Math.round((floorObj.mid * 4) * (state.midRate / 100) * (15.75 / 12)), isMid: false, details: [{ label: '예상 누적 이자', val: formatKRW(Math.round((floorObj.mid * 4) * (state.midRate / 100) * (15.75 / 12))) }, { label: '현재 기록됨', val: formatKRW(recordedDeferredInterest) }, { label: '예상 잔여', val: formatKRW(Math.max(0, Math.round((floorObj.mid * 4) * (state.midRate / 100) * (15.75 / 12)) - recordedDeferredInterest)) }] },
                 { id: 'tax_reg', name: '취득세 · 등기 부대비용 (기본 예산)', defaultDate: '2029-05-15', displayDate: '입주 시점', amount: mainTaxAfterDiscount + eduTax + regCost, isMid: false, details: [{ label: '취득·교육세', val: formatKRW(mainTaxAfterDiscount + eduTax) }, { label: '등기 부대비용', val: formatKRW(regCost) }] }
             ];
+
             window.__CURRENT_SLOTS__ = scheduleSlots;
             if (!window.__CAL_INIT_DONE__) {
                 window.__CAL_INIT_DONE__ = true;
