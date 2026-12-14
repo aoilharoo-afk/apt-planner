@@ -2018,7 +2018,6 @@
             return null;
         }
         function findLogForSlot(slotId) {
-            function getSlotTargetAmount(slot) {
             if (!slot) return 0;
             return slot.isMid ? (state.useLoan ? (slot.extraMid || 0) : slot.amount) : slot.amount;
         }
