@@ -90,7 +90,6 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="bg-[#0e6ca5] text-white text-xs font-bold px-2 py-0.5 rounded">84㎡A 전용</span>
                         <span class="text-xs text-slate-600 font-medium">고덕국제화계획지구 Abc-33BL</span>
-                        <span class="text-[10px] bg-white/85 text-[#0e6ca5] font-bold px-2 py-0.5 rounded-full border border-slate-300/60">신생아 특례 전제</span>
                         <span class="text-[10px] bg-white/85 text-slate-700 font-bold px-2 py-0.5 rounded-full border border-slate-300/60">자동저장 ON</span>
                     </div>
                     <h1 class="text-lg sm:text-xl font-extrabold tracking-tight mt-1 text-slate-900">평택고덕 우미린 더 프리미어 가계부 · 계산기</h1>
@@ -1868,7 +1867,7 @@ const remainingDeferredBudget = Math.max(0, expectedDeferredBudget - recordedDef
             const wifeAssets = state.assets.filter(a => a.owner.startsWith('아내')).reduce((acc, cur) => acc + (Number(cur.amount) || 0), 0);
             const husbandAssets = state.assets.filter(a => a.owner.startsWith('남편')).reduce((acc, cur) => acc + (Number(cur.amount) || 0), 0);
 
-            document.getElementById('asset-net-total-display').textContent = formatKRW(netAssetsTotal);
+            document.getElementById('total-net-assets').textContent = formatKRW(netAssetsTotal);
             document.getElementById('asset-owner-summary').textContent = `공동 ${formatMan(jointAssets)} · 아내 ${formatMan(wifeAssets)} · 남편 ${formatMan(husbandAssets)}`;
             renderAssetsList();
 
@@ -2393,7 +2392,7 @@ const remainingDeferredBudget = Math.max(0, expectedDeferredBudget - recordedDef
             const remain = document.getElementById('remaining-total-display').textContent;
             const cashRemain = document.getElementById('home-cash-remain-amount').textContent;
             const monthly = document.getElementById('monthly-payment-result').textContent;
-            const netAssets = document.getElementById('asset-net-total-display').textContent;
+            const netAssets = document.getElementById('total-net-assets').textContent;
             const addNeeded = document.getElementById('plan-additional-needed').textContent;
             const monthlySaving = document.getElementById('plan-monthly-saving').textContent;
             const text = `[평택고덕 우미린 더 프리미어 84A 자금·가계부]\n• 총 공급자금: ${grandTotal}원\n• 기록 합계: ${paid} (전체 남은 돈: ${remain} / 대출 제외 필요 현금: ${cashRemain})\n• 기존 가용 순자산: ${netAssets}\n• 입주 전 추가 준비액: ${addNeeded} (월 약 ${monthlySaving}원 저축)\n• 예상 월 대출원리금: ${monthly}원`;
