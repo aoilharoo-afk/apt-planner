@@ -1364,7 +1364,7 @@
         // =========================================================================
         function syncLoanToggle(checked) {
             state.useLoan = !!checked;
-            ['loan-toggle', 'sched-loan-toggle', 'home-midloan-toggle'].forEach(id => {
+            ['loan-toggle', 'sched-loan-toggle'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.checked = state.useLoan;
             });
@@ -1863,26 +1863,19 @@ const nowDate = new Date();
 const monthsDiff = Math.max(1, (targetDate.getFullYear() - nowDate.getFullYear()) * 12 + (targetDate.getMonth() - nowDate.getMonth()));
 const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
 
-            document.getElementById('home-spec-badge').textContent = `84A ${floorObj.label} · ${state.balconyPrice === 4800000 ? '특수라인' : '일반라인'} · 옵션 ${selectedTags.length}개`;
-            document.getElementById('home-grand-total').textContent = totalAllExpenses.toLocaleString('ko-KR');
-            document.getElementById('home-mid-principal-note').textContent = formatKRW(midBaseTotal);
-            document.getElementById('home-selected-loan-name').textContent = prodObj.name;
-            document.getElementById('home-selected-loan-amt').textContent = formatKRW(state.loanAmount);
-            document.getElementById('home-deferred-note').textContent = formatKRW(extraSumAll);
+            const setTextIfExists = (id, text) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = text;
+            };
 
-            document.getElementById('home-paid-pct').textContent = `${paidPct.toFixed(1)}% 완료`;
-            document.getElementById('home-paid-amount').textContent = formatKRW(totalPaidAmount);
-            document.getElementById('home-remain-amount').textContent = formatKRW(remainingTotal);
+            setTextIfExists('home-spec-badge', `84A ${floorObj.label} · ${state.balconyPrice === 4800000 ? '특수라인' : '일반라인'} · 옵션 ${selectedTags.length}개`);
+            setTextIfExists('home-cash-remain-amount', formatKRW(totalCashNeededAll));
 
-            document.getElementById('home-cash-remain-label').textContent = `대출 제외 실제 필요 현금 (${prodObj.name} 반영)`;
-            document.getElementById('home-cash-remain-amount').textContent = formatKRW(cashNeededRemaining);
-            document.getElementById('home-cash-remain-sub').textContent =
-                state.applyMortgageToCash ? `입주 잔금대출 ${formatMan(state.loanAmount)} 반영` : (state.useLoan ? `중도금대출 ${formatMan(midBaseTotal)} 반영` : '대출 미반영');
+            setTextIfExists('home-step1-cash', formatKRW(remainingPreMoveInCash));
+            setTextIfExists('home-step1-down1', formatKRW(down1Amount));
+            setTextIfExists('home-step1-down2', formatKRW(down2Amount));
+            setTextIfExists('home-step1-opt10', formatKRW(mid1Extra));
 
-            document.getElementById('home-step1-cash').textContent = formatKRW(cashBeforeMoveIn);
-            document.getElementById('home-step1-down1').textContent = formatKRW(down1Amount);
-            document.getElementById('home-step1-down2').textContent = formatKRW(down2Amount);
-            document.getElementById('home-step1-opt10').textContent = formatKRW(mid1Extra);
             const applyStep1DoneStyle = (labelId, valId, isDone, defaultValClass) => {
                 const labelEl = document.getElementById(labelId);
                 const valEl = document.getElementById(valId);
@@ -1897,48 +1890,30 @@ const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
                 }
             };
 
-            applyStep1DoneStyle(
-                'home-step1-down1-label',
-                'home-step1-down1',
-                getSlotPaymentSummary('down1').isComplete,
-                'font-semibold text-slate-700'
-            );
-            applyStep1DoneStyle(
-                'home-step1-down2-label',
-                'home-step1-down2',
-                getSlotPaymentSummary('down2').isComplete,
-                'font-semibold text-slate-700'
-            );
-            applyStep1DoneStyle(
-                'home-step1-opt10-label',
-                'home-step1-opt10',
-                getSlotPaymentSummary('mid1').isComplete,
-                'font-semibold text-blue-600'
-            );
+            applyStep1DoneStyle('home-step1-down1-label', 'home-step1-down1', getSlotPaymentSummary('down1').isComplete, 'font-semibold text-slate-700');
+            applyStep1DoneStyle('home-step1-down2-label', 'home-step1-down2', getSlotPaymentSummary('down2').isComplete, 'font-semibold text-slate-700');
+            applyStep1DoneStyle('home-step1-opt10-label', 'home-step1-opt10', getSlotPaymentSummary('mid1').isComplete, 'font-semibold text-blue-600');
 
-            document.getElementById('home-step2-cash').textContent = formatKRW(cashAtMoveIn + totalTaxAndAllExtras);
-            document.getElementById('home-step2-bal').textContent = formatKRW(balanceAmount);
-            document.getElementById('home-step2-tax').textContent = formatKRW(totalTaxAndAllExtras);
-            document.getElementById('home-step2-deferred').textContent = formatKRW(recordedDeferredInterest);
+            setTextIfExists('home-step2-cash', formatKRW(moveInCashNeeded));
+            setTextIfExists('home-step2-bal', formatKRW(balanceAmount));
+            setTextIfExists('home-step2-tax', formatKRW(totalTaxAndAllExtras));
+            setTextIfExists('home-step2-deferred', formatKRW(recordedDeferredInterest));
 
-            document.getElementById('home-step3-monthly').innerHTML = `${monthlyPayment.toLocaleString('ko-KR')}원<span class="text-xs font-semibold text-slate-500"> /월</span>`;
-            document.getElementById('home-step3-principal').textContent = formatKRW(state.loanAmount);
-            document.getElementById('home-step3-terms').textContent = `연 ${state.loanRate.toFixed(1)}% · ${state.loanYears}년`;
-            document.getElementById('home-step3-netcash').textContent = formatKRW(netEquityNeeded);
-
-            document.getElementById('plan-house-total').textContent = formatKRW(totalAllExpenses);
-            document.getElementById('plan-loan-total').textContent = formatKRW(state.loanAmount);
-            document.getElementById('plan-paid-total').textContent = formatKRW(totalPaidAmount);
-            document.getElementById('plan-asset-total').textContent = formatKRW(netAssetsTotal);
-            document.getElementById('plan-actual-cash-needed').textContent = formatKRW(netEquityNeeded);
-            document.getElementById('plan-additional-needed').textContent = formatKRW(additionalNeeded);
-            document.getElementById('plan-months-left').textContent = monthsDiff;
-            document.getElementById('plan-target-date-label').textContent = `${state.targetMoveInDate} 기준`;
-            document.getElementById('plan-monthly-saving').textContent = monthlySavingNeeded.toLocaleString('ko-KR');
-            document.getElementById('plan-guide-note').textContent =
+            setTextIfExists('plan-pre-cash-remaining', formatKRW(remainingPreMoveInCash));
+            setTextIfExists('plan-movein-cash-total', formatKRW(moveInCashNeeded));
+            setTextIfExists('plan-house-total', formatKRW(totalCashNeededAll));
+            setTextIfExists('plan-asset-total', formatKRW(netAssetsTotal));
+            setTextIfExists('plan-asset-sub', formatKRW(netAssetsTotal));
+            setTextIfExists('plan-actual-cash-needed', formatKRW(Math.max(0, totalCashNeededAll - Math.max(0, netAssetsTotal))));
+            setTextIfExists('plan-additional-needed', formatKRW(additionalNeeded));
+            setTextIfExists('plan-months-left', String(monthsDiff));
+            setTextIfExists('plan-target-date-label', `${state.targetMoveInDate} 기준`);
+            setTextIfExists('plan-monthly-saving', monthlySavingNeeded.toLocaleString('ko-KR'));
+            setTextIfExists('plan-guide-note',
                 additionalNeeded === 0
                     ? '목표 현금 준비가 충족된 상태입니다.'
-                    : `남은 현금(${formatKRW(cashNeededRemaining)}) 중 ${state.preMoveInCashRatio}% 기준에서 기존 가용자산(${formatKRW(Math.max(0, netAssetsTotal))})을 뺀 금액을 ${monthsDiff}개월간 나누어 저축하는 기준입니다.`;
+                    : `총 필요 현금(${formatKRW(totalCashNeededAll)})의 ${state.preMoveInCashRatio}% 기준에서 내 자산(${formatKRW(Math.max(0, netAssetsTotal))})을 뺀 금액을 ${monthsDiff}개월로 나눈 기준입니다.`
+            );
 
             saveState();
         }
@@ -2400,7 +2375,6 @@ const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
         loadState();
         document.getElementById('loan-toggle').checked = state.useLoan;
         document.getElementById('sched-loan-toggle').checked = state.useLoan;
-        document.getElementById('home-midloan-toggle').checked = state.useLoan;
         document.getElementById('apply-mortgage-toggle').checked = state.applyMortgageToCash;
         document.getElementById('mid-rate-slider').value = state.midRate;
         document.getElementById('loan-amount-slider').value = state.loanAmount;
