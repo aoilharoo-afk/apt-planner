@@ -1787,6 +1787,7 @@
                 const myCash = slot.isMid ? (state.useLoan ? (slot.extraMid || 0) : slot.amount) : slot.amount;
                 const paySumInfo = getSlotPaymentSummary(slot.id);
                 const linkedLog = paySumInfo.latestLog;
+                const isPaid = paySumInfo.isComplete;
                 const isPartial = !isPaid && paySumInfo.hasAny;
 
                 const statusBadgeHTML = isPaid
@@ -1920,7 +1921,7 @@
                         opt.dataset.baseLabel = opt.textContent;
                     }
                     const slotId = categorySlotMap[opt.value];
-                    const isDone = slotId ? paidSlotIds.has(slotId) : false;
+                    const isDone = slotId ? getSlotPaymentSummary(slotId).isComplete : false;
                     opt.disabled = isDone;
                     opt.textContent = isDone ? `${opt.dataset.baseLabel} (완료)` : opt.dataset.baseLabel;
                     opt.style.color = isDone ? '#94a3b8' : '';
@@ -2096,7 +2097,7 @@
 
             if (!amtVal || amtVal <= 0) { showToast('금액을 정확히 입력해 주세요!'); return; }
             const catSlotMap = { '계약금 1차': 'down1', '계약금 2차': 'down2', '중도금 1차 (확장·옵션 10%)': 'mid1', '잔금 납부': 'final' };
-            if (catSlotMap[catVal] && findLogForSlot(catSlotMap[catVal])) {
+            if (catSlotMap[catVal] && getSlotPaymentSummary(catSlotMap[catVal]).isComplete) {
                 showToast(`'${catVal}' 납부 완료되었습니다.`);
                 return;
             }
