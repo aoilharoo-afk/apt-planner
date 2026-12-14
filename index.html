@@ -539,10 +539,19 @@
                         <div class="text-sm font-bold text-slate-700">입주 전 필요 현금 (계약금+확장·옵션 20%)</div>
                         <div id="home-step1-cash" class="text-2xl font-black text-slate-900 mt-1">30,620,000원</div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
-                        <div class="flex justify-between"><span>계약금 1차 (아파트1천만 + 확장10%)</span><span id="home-step1-down1" class="font-semibold text-slate-700">10,510,000원</span></div>
-                        <div class="flex justify-between"><span>계약금 2차 (아파트잔여 + 옵션10%)</span><span id="home-step1-down2" class="font-semibold text-slate-700">19,600,000원</span></div>
-                        <div class="flex justify-between"><span>중도금 1차 시 (확장·옵션 중도 10%)</span><span id="home-step1-opt10" class="font-semibold text-blue-600">510,000원</span></div>
+                   <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
+                        <div class="flex justify-between">
+                            <span id="home-step1-down1-label">계약금 1차 (아파트1천만 + 확장10%)</span>
+                            <span id="home-step1-down1" class="font-semibold text-slate-700">10,480,000원</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span id="home-step1-down2-label">계약금 2차 (아파트잔여 + 옵션10%)</span>
+                            <span id="home-step1-down2" class="font-semibold text-slate-700">19,000,000원</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span id="home-step1-opt10-label">중도금 1차 시 (확장·옵션 중도 10%)</span>
+                            <span id="home-step1-opt10" class="font-semibold text-blue-600">480,000원</span>
+                        </div>
                     </div>
                 </div>
 
@@ -1890,6 +1899,38 @@
             document.getElementById('home-step1-down1').textContent = formatKRW(down1Amount);
             document.getElementById('home-step1-down2').textContent = formatKRW(down2Amount);
             document.getElementById('home-step1-opt10').textContent = formatKRW(mid1Extra);
+            const applyStep1DoneStyle = (labelId, valId, isDone, defaultValClass) => {
+                const labelEl = document.getElementById(labelId);
+                const valEl = document.getElementById(valId);
+                if (!labelEl || !valEl) return;
+
+                if (isDone) {
+                    labelEl.className = 'line-through text-slate-400';
+                    valEl.className = 'line-through text-slate-400 font-medium';
+                } else {
+                    labelEl.className = '';
+                    valEl.className = defaultValClass;
+                }
+            };
+
+            applyStep1DoneStyle(
+                'home-step1-down1-label',
+                'home-step1-down1',
+                getSlotPaymentSummary('down1').isComplete,
+                'font-semibold text-slate-700'
+            );
+            applyStep1DoneStyle(
+                'home-step1-down2-label',
+                'home-step1-down2',
+                getSlotPaymentSummary('down2').isComplete,
+                'font-semibold text-slate-700'
+            );
+            applyStep1DoneStyle(
+                'home-step1-opt10-label',
+                'home-step1-opt10',
+                getSlotPaymentSummary('mid1').isComplete,
+                'font-semibold text-blue-600'
+            );
 
             document.getElementById('home-step2-cash').textContent = formatKRW(cashAtMoveIn + totalTaxAndAllExtras);
             document.getElementById('home-step2-bal').textContent = formatKRW(balanceAmount);
