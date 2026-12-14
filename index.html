@@ -1785,7 +1785,7 @@
 
             document.getElementById('payment-schedule-list').innerHTML = scheduleSlots.map(slot => {
                 const myCash = slot.isMid ? (state.useLoan ? (slot.extraMid || 0) : slot.amount) : slot.amount;
-                const linkedLog = state.paymentLogs.find(l => l.linkedSlotId === slot.id);
+                const linkedLog = findLogForSlot(slot.id);
                 const isPaid = !!linkedLog;
                 return `
                     <div class="p-3.5 rounded-xl border ${isPaid ? 'border-emerald-300 bg-emerald-50/50' : 'border-slate-200/80 bg-slate-50/60'} transition space-y-2">
@@ -1959,6 +1959,18 @@
         // =========================================================================
         // 7. 납부 기록 & 달력
         // =========================================================================
+        function getSlotIdByCategory(cat) {
+            if (!cat) return null;
+            if (cat.includes('계약금 1차')) return 'down1';
+            if (cat.includes('계약금 2차')) return 'down2';
+            if (cat.includes('중도금 1차')) return 'mid1';
+            if (cat.includes('잔금')) return 'final';
+            return null;
+        }
+        function findLogForSlot(slotId) {
+            return state.paymentLogs.find(l => (l.linkedSlotId || getSlotIdByCategory(l.category)) === slotId);
+        }
+
         function toggleSlotPaid(slotId) {
             const idx = state.paymentLogs.findIndex(l => l.linkedSlotId === slotId);
             if (idx >= 0) {
@@ -2020,13 +2032,30 @@
             const isDeferred = (catVal === '중도금 이자후불제');
             const isUnbudgeted = (catVal === '예산 외 비용');
 
+            function addCustomPaymentLog() {
+            const dateVal = document.getElementById('custom-pay-date').value || todayISO;
+            const catVal = document.getElementById('custom-pay-category').value;
+            const amtVal = parseInt(document.getElementById('custom-pay-amount').value, 10);
+            const memoVal = document.getElementById('custom-pay-memo').value.trim();
+
+            if (!amtVal || amtVal <= 0) { showToast('금액을 정확히 입력해 주세요!'); return; }
+
+            const isDeferred = (catVal === '중도금 이자후불제');
+            const isUnbudgeted = (catVal === '예산 외 비용');
+
+            let matchedSlotId = null;
+            if (catVal === '계약금 1차') matchedSlotId = 'down1';
+            else if (catVal === '계약금 2차') matchedSlotId = 'down2';
+            else if (catVal === '중도금 1차 (확장·옵션 10%)') matchedSlotId = 'mid1';
+            else if (catVal === '잔금 납부') matchedSlotId = 'final';
+
             state.paymentLogs.push({
                 id: 'log_' + Date.now(),
                 date: dateVal,
                 category: catVal,
                 amount: amtVal,
                 memo: memoVal || (isUnbudgeted ? '예산 외 비용 (총액 합산)' : '기본 예산 내 납부 기록'),
-                linkedSlotId: null,
+                linkedSlotId: matchedSlotId,
                 isDeferredInterest: isDeferred,
                 isUnbudgetedExtra: isUnbudgeted
             });
@@ -2117,15 +2146,24 @@
             const firstDay = new Date(yr, mo - 1, 1).getDay();
             const lastDate = new Date(yr, mo, 0).getDate();
 
+            const paidSlotIds = new Set(
+                state.paymentLogs
+                    .map(l => l.linkedSlotId || getSlotIdByCategory(l.category))
+                    .filter(Boolean)
+            );
+
             const monthPaidLogs = state.paymentLogs.filter(log => {
                 const [ly, lm] = log.date.split('-').map(Number);
                 return ly === yr && lm === mo;
             });
+
             const monthPlanned = (window.__CURRENT_SLOTS__ || []).filter(s => {
                 if (s.id === 'down1' || s.id === 'tax_reg') return false;
+                if (paidSlotIds.has(s.id)) return false;
                 const [sy, sm] = s.defaultDate.split('-').map(Number);
                 return sy === yr && sm === mo;
             });
+            
             const monthCostGuides = (window.__COST_TIMELINE_GUIDES__ || []).filter(g => g.year === yr && g.month === mo);
 
             let gridHTML = '';
@@ -2133,16 +2171,31 @@
             for (let day = 1; day <= lastDate; day++) {
                 const paidOnDay = monthPaidLogs.filter(l => parseInt(l.date.split('-')[2], 10) === day);
                 const planOnDay = monthPlanned.find(p => parseInt(p.defaultDate.split('-')[2], 10) === day);
-                let cellClass = 'h-9 rounded-lg flex flex-col items-center justify-center relative font-semibold text-slate-700 cursor-pointer hover:bg-slate-100';
-                if (paidOnDay.length > 0) cellClass = 'h-9 rounded-lg flex flex-col items-center justify-center relative font-extrabold bg-[#0e6ca5] text-white shadow-2xs cursor-pointer';
-                else if (planOnDay) cellClass = 'h-9 rounded-lg flex flex-col items-center justify-center relative font-extrabold bg-[#d8eaf1] text-[#0e6ca5] border border-[#0e6ca5]/30 cursor-pointer';
+                let cellClass = 'min-h-[44px] py-1 px-0.5 rounded-lg flex flex-col items-center justify-center relative font-semibold text-slate-700 cursor-pointer hover:bg-slate-100';
+                let subLabel = '';
+
+                if (paidOnDay.length > 0) {
+                    cellClass = 'min-h-[44px] py-1 px-0.5 rounded-lg flex flex-col items-center justify-center relative font-extrabold bg-sky-200/90 text-sky-950 border border-sky-400/70 cursor-pointer';
+                    const shortName = paidOnDay[0].category.replace(/\s*\(.*?\)/g, '').trim();
+                    subLabel = `<span class="text-[9px] leading-tight font-extrabold text-sky-900 truncate max-w-full">${shortName}</span>`;
+                } else if (planOnDay) {
+                    cellClass = 'min-h-[44px] py-1 px-0.5 rounded-lg flex flex-col items-center justify-center relative font-extrabold bg-[#d8eaf1] text-[#0e6ca5] border border-[#0e6ca5]/30 cursor-pointer';
+                }
+
                 const dateISO = `${yr}-${String(mo).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-                gridHTML += `<div onclick="selectCalendarDate('${dateISO}')" class="${cellClass}"><span>${day}</span></div>`;
+                gridHTML += `<div onclick="selectCalendarDate('${dateISO}')" class="${cellClass}"><span class="leading-tight">${day}</span>${subLabel}</div>`;
             }
             document.getElementById('calendar-days-grid').innerHTML = gridHTML;
+            
+            const upcomingSlot = (window.__CURRENT_SLOTS__ || [])
+                .filter(s => s.id !== 'down1' && s.id !== 'tax_reg' && !paidSlotIds.has(s.id) && s.defaultDate >= todayISO)
+                .sort((a, b) => a.defaultDate.localeCompare(b.defaultDate))[0];
 
             const evBox = document.getElementById('calendar-month-events');
             const items = [];
+            if (upcomingSlot) {
+                items.push(`<div onclick="jumpToScheduleDate(${upcomingSlot.defaultDate.split('-').map(Number)[0]}, ${upcomingSlot.defaultDate.split('-').map(Number)[1]})" class="cursor-pointer flex items-center justify-between gap-2 bg-amber-50 border-amber-300 border rounded-lg px-3 py-2"><span class="font-extrabold text-amber-900 break-keep">⏳ 다음 임박: ${upcomingSlot.name.split(' (')[0]} (${upcomingSlot.defaultDate})</span><span class="text-[10px] font-black text-amber-800 bg-amber-200/70 px-1.5 py-0.5 rounded shrink-0">바로가기</span></div>`);
+            }
             monthPaidLogs.forEach(l => {
                 items.push(`<div class="flex items-center justify-between gap-2 bg-emerald-50 border-emerald-200 border rounded-lg px-3 py-2"><span class="font-extrabold text-emerald-800 break-keep">✅ ${l.date} · ${l.category}</span><span class="text-[11px] font-black text-emerald-700 shrink-0">${formatKRW(l.amount)}</span></div>`);
             });
