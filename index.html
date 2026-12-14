@@ -412,36 +412,27 @@
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3">
-                                <div class="text-[11px] font-extrabold text-slate-700 mb-1">① 아파트 분양가 (계약금 5%)</div>
-                                <div id="breakdown-apt-down-total" class="text-sm font-black text-slate-900">29,600,000원</div>
-                                <div class="mt-2 pt-2 border-t border-slate-200/70 space-y-1 text-[11px] text-slate-600">
-                                    <div class="flex justify-between"><span>· 1차 계약금 (정액)</span><span class="font-bold text-slate-800">10,000,000원</span></div>
-                                    <div class="flex justify-between"><span>· 2차 계약금 (잔여)</span><span id="breakdown-apt-down2" class="font-bold text-slate-800">19,600,000원</span></div>
-                                </div>
+                            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">📊 회차별 · 항목별 납부 구조표</h3>
+                                <p class="text-[11px] text-slate-500 mt-0.5">회차(행)와 항목(열)별 납부 금액을 한눈에 비교합니다. (단위: 만 원)</p>
                             </div>
-                            <div class="bg-sky-50/60 border border-sky-200/90 rounded-xl p-3">
-                                <div class="text-[11px] font-extrabold text-[#0e6ca5] mb-1">② 발코니 확장비 (총 <span id="breakdown-bal-total">510만</span>)</div>
-                                <div class="flex items-baseline gap-1">
-                                    <span class="text-[11px] font-bold text-slate-500">계약금 10%:</span>
-                                    <span id="breakdown-bal-down10" class="text-sm font-black text-[#0e6ca5]">510,000원</span>
-                                </div>
-                                <div class="mt-2 pt-2 border-t border-sky-200/70 space-y-1 text-[11px] text-slate-600">
-                                    <div class="flex justify-between"><span>· 1차 계약금 시 (10%)</span><span id="breakdown-bal-d1" class="font-bold text-slate-800">510,000원</span></div>
-                                    <div class="flex justify-between"><span>· 중도금1차 / 잔금</span><span id="breakdown-bal-rest" class="font-bold text-slate-800">51만 / 408만</span></div>
-                                </div>
-                            </div>
-                            <div class="bg-indigo-50/50 border border-indigo-200/80 rounded-xl p-3">
-                                <div class="text-[11px] font-extrabold text-indigo-800 mb-1">③ 유상옵션 (총 <span id="breakdown-opt-total">0원</span>)</div>
-                                <div class="flex items-baseline gap-1">
-                                    <span class="text-[11px] font-bold text-slate-500">계약금 10%:</span>
-                                    <span id="breakdown-opt-down10" class="text-sm font-black text-indigo-700">0원</span>
-                                </div>
-                                <div class="mt-2 pt-2 border-t border-indigo-200/70 space-y-1 text-[11px] text-slate-600">
-                                    <div class="flex justify-between"><span>· 2차 계약금 시 (10%)</span><span id="breakdown-opt-d2" class="font-bold text-slate-800">0원</span></div>
-                                    <div class="flex justify-between"><span>· 중도금1차 / 잔금</span><span id="breakdown-opt-rest" class="font-bold text-slate-800">0원 / 0원</span></div>
-                                </div>
-                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-xs border-collapse text-right">
+                                <thead>
+                                    <tr class="bg-slate-100/90 text-slate-700 border-b border-slate-200">
+                                        <th class="py-2.5 px-3 text-left font-extrabold whitespace-nowrap">납부 회차</th>
+                                        <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap">아파트</th>
+                                        <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap text-[#0e6ca5]">확장비</th>
+                                        <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap text-indigo-700">유상옵션</th>
+                                        <th class="py-2.5 px-3 font-black whitespace-nowrap text-slate-900 bg-slate-200/60">회차 합계</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="payment-matrix-tbody" class="divide-y divide-slate-100"></tbody>
+                            </table>
                         </div>
                     </div>
 
@@ -1682,16 +1673,69 @@
             const mid1Extra = bal10 + opt10;
             const balanceAmount = floorObj.balance + bal80 + opt80;
 
-            document.getElementById('breakdown-apt-down-total').textContent = formatKRW(floorObj.down1 + floorObj.down2);
-            document.getElementById('breakdown-apt-down2').textContent = formatKRW(floorObj.down2);
-            document.getElementById('breakdown-bal-total').textContent = formatMan(state.balconyPrice) + '원';
-            document.getElementById('breakdown-bal-down10').textContent = formatKRW(bal10);
-            document.getElementById('breakdown-bal-d1').textContent = formatKRW(bal10);
-            document.getElementById('breakdown-bal-rest').textContent = `${formatMan(bal10)} / ${formatMan(bal80)}`;
-            document.getElementById('breakdown-opt-total').textContent = formatKRW(finalOptionTotal);
-            document.getElementById('breakdown-opt-down10').textContent = formatKRW(opt10);
-            document.getElementById('breakdown-opt-d2').textContent = formatKRW(opt10);
-            document.getElementById('breakdown-opt-rest').textContent = `${formatMan(opt10)} / ${formatMan(opt80)}`;
+            const midAptTotal = floorObj.mid * 4;
+            const midBalTotal = bal10;
+            const midOptTotal = opt10;
+
+            const matrixRows = [
+                {
+                    stage: '계약금 1차',
+                    apt: floorObj.down1,
+                    bal: bal10,
+                    opt: 0,
+                    total: down1Amount,
+                    rowClass: 'bg-white'
+                },
+                {
+                    stage: '계약금 2차',
+                    apt: floorObj.down2,
+                    bal: 0,
+                    opt: opt10,
+                    total: down2Amount,
+                    rowClass: 'bg-white'
+                },
+                {
+                    stage: state.useLoan ? '중도금 (현금분)' : '중도금 (4회 합계)',
+                    apt: state.useLoan ? 0 : midAptTotal,
+                    bal: midBalTotal,
+                    opt: midOptTotal,
+                    total: state.useLoan ? mid1Extra : (midAptTotal + midBalTotal + midOptTotal),
+                    rowClass: 'bg-sky-50/40'
+                },
+                {
+                    stage: '잔금 (입주 시)',
+                    apt: floorObj.balance,
+                    bal: bal80,
+                    opt: opt80,
+                    total: balanceAmount,
+                    rowClass: 'bg-white'
+                },
+                {
+                    stage: '항목 총액',
+                    apt: floorObj.total,
+                    bal: state.balconyPrice,
+                    opt: finalOptionTotal,
+                    total: grandSupplyTotal,
+                    rowClass: 'bg-slate-100/80 font-black'
+                }
+            ];
+
+            const matrixTbody = document.getElementById('payment-matrix-tbody');
+            if (matrixTbody) {
+                matrixTbody.innerHTML = matrixRows.map((r, idx) => {
+                    const isSumRow = idx === matrixRows.length - 1;
+                    const fmtCell = (v) => v === 0 ? `<span class="text-slate-300">-</span>` : formatMan(v);
+                    return `
+                        <tr class="${r.rowClass} ${isSumRow ? 'border-t-2 border-slate-300' : ''}">
+                            <td class="py-2.5 px-3 text-left whitespace-nowrap ${isSumRow ? 'font-black text-slate-900' : 'font-bold text-slate-800'}">${r.stage}</td>
+                            <td class="py-2.5 px-2.5 whitespace-nowrap text-slate-700">${fmtCell(r.apt)}</td>
+                            <td class="py-2.5 px-2.5 whitespace-nowrap text-[#0e6ca5] font-semibold">${fmtCell(r.bal)}</td>
+                            <td class="py-2.5 px-2.5 whitespace-nowrap text-indigo-700 font-semibold">${fmtCell(r.opt)}</td>
+                            <td class="py-2.5 px-3 whitespace-nowrap font-black text-slate-900 ${isSumRow ? 'bg-slate-200/80 text-[#0e6ca5]' : 'bg-slate-50/80'}">${formatMan(r.total)}</td>
+                        </tr>
+                    `;
+                }).join('');
+            }
 
             const recordedDeferredInterest = state.paymentLogs
                 .filter(l => l.isDeferredInterest || l.category === '중도금 이자후불제')
