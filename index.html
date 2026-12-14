@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>APT PLAN · 평택고덕 우미린 더 프리미어 84A</title>
+    <title>APT PLAN</title>
     <link rel="apple-touch-icon" href="https://i.ibb.co/Lh9TPh3w/image.jpg">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -345,7 +345,7 @@
                             <button type="button" onclick="jumpToScheduleDate(2027, 10)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도금 2차</button>
                             <button type="button" onclick="jumpToScheduleDate(2028, 3)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도금 3차</button>
                             <button type="button" onclick="jumpToScheduleDate(2028, 9)" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">중도금 4차</button>
-                            <button type="button" onclick="jumpToScheduleDate(2029, 5)" class="text-[11px] font-semibold bg-blue-100 text-[#0e6ca5] px-2 py-1 rounded-md">잔금</button>
+                            <button type="button" onclick="jumpToTargetMoveIn()" class="text-[11px] font-semibold bg-slate-100 hover:bg-blue-50 hover:text-[#0e6ca5] px-2 py-1 rounded-md">잔금</button>
                         </div>
                         <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 mb-1.5">
                             <span class="text-rose-500">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="text-blue-500">토</span>
@@ -372,27 +372,18 @@
                             </div>
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-600 mb-1">항목 구분</label>
-                                <select id="custom-pay-category" onchange="onCustomCategoryChange()" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold bg-white focus:outline-none focus:border-[#3B82F6]">
+                                <select id="custom-pay-category" onchange="onCustomCategoryChange()" class="w-full text-xs font-bold border border-slate-200 rounded-xl px-3 py-2.5 bg-white text-slate-800">
                                     <option value="계약금 1차">계약금 1차 (아파트 1천만 + 확장 10%)</option>
                                     <option value="계약금 2차">계약금 2차 (아파트 잔여 + 옵션 10%)</option>
                                     <option value="중도금 1차 (확장·옵션 10%)">중도금 1차 (확장·옵션 10%)</option>
                                     <option value="중도금 이자후불제">중도금 이자후불제 이자 (필요현금 합산)</option>
-                                    <option value="중도금 자납">중도금 자납분</option>
+                                    <option value="중도금 자납분">중도금 자납분</option>
                                     <option value="잔금 납부">잔금 납부 (분양가 + 확장·옵션 80%)</option>
-                                    <option value="취득세 납부">취득세 납부 (기존 세금예산 차감)</option>
-                                    <option value="등기·법무사비">등기·법무사비 (기존 등기예산 차감)</option>
-                                    <option value="추가부대비용">추가부대비용 (세금탭 예정예산 차감)</option>
+                                    <option value="세금 납부">세금 납부 (취득세·지방교육세·인지세 등 / 기본 예산 차감)</option>
+                                    <option value="등기·법무사비">등기·법무사비 (기본 등기예산 차감)</option>
                                     <option value="예산 외 비용">예산 외 비용 (예산에 없던 지출 · 총액 합산)</option>
                                 </select>
                             </div>
-                        </div>
-
-                        <!-- '추가부대비용' 선택 시 세금탭에 등록해 둔 예정 항목 선택 드롭다운 -->
-                        <div id="planned-extra-selector-box" class="hidden bg-indigo-50/70 border border-indigo-200 rounded-xl p-2.5 space-y-1">
-                            <label class="block text-[10px] font-extrabold text-indigo-800">차감할 예정 추가부대비용 항목 선택 (선택 시 금액 자동입력)</label>
-                            <select id="planned-extra-target-select" onchange="onSelectPlannedExtraTarget()" class="w-full text-xs border border-indigo-300 rounded-lg px-2.5 py-1.5 font-bold bg-white text-slate-800">
-                                <option value="">-- 직접 입력 (예정 부대비용 총액에서 차감) --</option>
-                            </select>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -772,23 +763,30 @@
                         </div>
 
                         <div class="space-y-2 text-xs pt-1">
-                            <div class="flex justify-between"><span class="text-slate-600">① 취득세 본세 (<span id="tax-rate-label">1.00%</span>)</span><span id="tax-main-val" class="font-bold text-slate-900">5,964,000원</span></div>
-                            <div class="flex justify-between"><span class="text-slate-600">② 지방교육세 (취득세의 10%)</span><span id="tax-edu-val" class="font-bold text-slate-900">596,400원</span></div>
-                            <div id="tax-discount-row" class="flex justify-between text-blue-700 font-bold"><span>③ 생애최초 취득세 감면</span><span id="tax-discount-val">-2,000,000원</span></div>
-                            <div class="pt-2 border-t border-slate-900/10 flex justify-between"><span class="text-slate-600">④ 소유권 이전 등기 부대비용 (추산)</span><span id="tax-reg-val" class="font-bold text-slate-900">1,250,000원</span></div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-600">⑤ 추가부대비용 (예산 편성분 · 기지출 포함)</span>
-                                <span id="tax-planned-extra-val" class="font-bold text-indigo-700">0원</span>
-                            </div>
-                            <div class="flex justify-between text-[11px] pl-3 text-slate-500">
-                                <span>↳ 남은 예정 예산 / 이미 지출된 금액</span>
-                                <span id="tax-planned-split-val" class="font-semibold">잔여 0원 · 지출 0원</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-slate-600">⑥ 예산 외 비용 (예산 미편성 돌발 지출)</span>
-                                <span id="tax-logged-extra-val" class="font-bold text-amber-700">0원</span>
-                            </div>
-                            <p class="text-[11px] text-slate-500 pt-1">※ 미리 잡은 '추가부대비용'을 실제 지출할 때는 [② 납부달력]에서 <strong>「추가부대비용」</strong>을 선택하시면 잔여 예정 예산에서 차감됩니다. 처음부터 예산에 없던 항목만 <strong>「예산 외 비용」</strong>으로 등록하세요.</p>
+                           <div class="flex justify-between">
+                               <span class="text-slate-600">① 취득세 본세 (<span id="tax-rate-label">1.00%</span>)</span>
+                               <span id="tax-main-val" class="font-bold text-slate-900">5,964,000원</span>
+                           </div>
+                           <div class="flex justify-between">
+                               <span class="text-slate-600">② 지방교육세 (취득세의 10%)</span>
+                               <span id="tax-edu-val" class="font-bold text-slate-900">396,400원</span>
+                           </div>
+                           <div id="tax-discount-row" class="flex justify-between text-blue-700 font-bold">
+                               <span>③ 생애최초 취득세 감면</span>
+                               <span id="tax-discount-val">-2,000,000원</span>
+                           </div>
+                           <div class="flex justify-between">
+                               <span class="text-slate-600">④ 인지세 합계 (분양계약 · 중도금 · 잔금대출)</span>
+                               <span id="tax-stamp-total-val" class="font-bold text-slate-900">225,000원</span>
+                           </div>
+                           <div class="pt-2 border-t border-slate-900/10 flex justify-between">
+                               <span class="text-slate-600">⑤ 소유권 이전 등기 · 법무사비 (추산)</span>
+                               <span id="tax-reg-val" class="font-bold text-slate-900">1,250,000원</span>
+                           </div>
+                           <div class="flex justify-between pt-1 border-t border-slate-900/10">
+                               <span class="text-slate-600">⑥ 예산 외 비용 (예산 미편성 지출 합산)</span>
+                               <span id="tax-logged-extra-val" class="font-bold text-amber-700">0원</span>
+                           </div>
                         </div>
                     </div>
 
@@ -1077,7 +1075,7 @@
         const todayISO = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}-${String(todayObj.getDate()).padStart(2, '0')}`;
 
         let state = {
-            activeTab: 'options',
+            activeTab: 'home',
             balconyPrice: 5100000,
             floorId: 'standard',
             acId: 'none',
@@ -1627,7 +1625,7 @@
             document.getElementById('selected-tags-list').innerHTML = tagHTML;
             document.getElementById('mobile-selected-tags-list').innerHTML = tagHTML;
 
-            // 세금 + 등기 + 추가부대비용(예산 편성분, 이중합산 방지) + 예산 외 비용
+            // 세금 + 인지세(기본포함) + 등기 + 예산 외 비용
             let taxRate = 0.01, discountTax = 0;
             if (state.taxType === 'multi') {
                 taxRate = 0.08;
@@ -1643,25 +1641,28 @@
             const eduTax = Math.round(mainTaxAfterDiscount * 0.1);
             const regCost = 1250000;
 
-            const plannedStats = computePlannedExtraStats();
+            const midBaseTotal = floorObj.mid * 4;
+            const currentLoanAmt = parseInt(document.getElementById('loan-amount-slider').value, 10);
+            const contractStampHalf = grandSupplyTotal > 100000000 ? (grandSupplyTotal > 1000000000 ? 175000 : 75000) : 0;
+            const midLoanStampHalf = state.useLoan ? calcStampHalfByLoan(midBaseTotal) : 0;
+            const mortLoanStampHalf = state.applyMortgageToCash ? calcStampHalfByLoan(currentLoanAmt) : 0;
+            const totalStampCost = contractStampHalf + midLoanStampHalf + mortLoanStampHalf;
+
             const unbudgetedExtraTotal = state.paymentLogs
                 .filter(l => l.isUnbudgetedExtra || l.category === '예산 외 비용' || l.category === '예산 외 추가 지출' || l.category === '기타 부대비용')
                 .reduce((acc, cur) => acc + (Number(cur.amount) || 0), 0);
 
-            // 방식 A: 추가부대비용 예산 편성분(totalOriginalBudget)은 한 번만 총액에 포함되고, 실제 지출 시 남은 예정 예산에서 차감됨
-            const effectiveAdditionalCostInTotal = plannedStats.totalOriginalBudget;
-            const totalTaxAndAllExtras = mainTaxAfterDiscount + eduTax + regCost + effectiveAdditionalCostInTotal + unbudgetedExtraTotal;
+            const totalTaxAndAllExtras = mainTaxAfterDiscount + eduTax + totalStampCost + regCost + unbudgetedExtraTotal;
 
             document.getElementById('tax-base-amount').textContent = formatKRW(grandSupplyTotal);
             document.getElementById('tax-rate-label').textContent = `${(taxRate * 100).toFixed(2)}%`;
             document.getElementById('tax-main-val').textContent = formatKRW(rawMainTax);
             document.getElementById('tax-edu-val').textContent = formatKRW(eduTax);
+            const stampEl = document.getElementById('tax-stamp-total-val');
+            if (stampEl) stampEl.textContent = formatKRW(totalStampCost);
             document.getElementById('tax-reg-val').textContent = formatKRW(regCost);
-            document.getElementById('tax-planned-extra-val').textContent = formatKRW(effectiveAdditionalCostInTotal);
-            document.getElementById('tax-planned-split-val').textContent = `남은 예정 ${formatKRW(plannedStats.totalRemainingBudget)} · 지출 완료 ${formatKRW(plannedStats.totalSpent)}`;
             document.getElementById('tax-logged-extra-val').textContent = formatKRW(unbudgetedExtraTotal);
             document.getElementById('tax-grand-total').textContent = totalTaxAndAllExtras.toLocaleString('ko-KR');
-            renderPlannedExtraBudgets(plannedStats);
 
             const discRow = document.getElementById('tax-discount-row');
             if (state.taxType === 'first') {
@@ -1696,33 +1697,42 @@
                 .filter(l => l.isDeferredInterest || l.category === '중도금 이자후불제')
                 .reduce((acc, cur) => acc + (Number(cur.amount) || 0), 0);
 
-            const midBaseTotal = floorObj.mid * 4;
-            const currentLoanAmt = parseInt(document.getElementById('loan-amount-slider').value, 10);
-            const contractStampHalf = grandSupplyTotal > 100000000 ? (grandSupplyTotal > 1000000000 ? 175000 : 75000) : 0;
-            const midLoanStampHalf = state.useLoan ? calcStampHalfByLoan(midBaseTotal) : 0;
-            const mortLoanStampHalf = calcStampHalfByLoan(currentLoanAmt);
-
+            // 타임라인 5단계 (시간 순서)
             const costTimelineGuides = [
                 {
                     id: 'guide_contract_stamp', year: 2026, month: 12,
-                    timingLabel: '계약 시점 (2026.12)',
+                    timingLabel: '1. 계약 시점 (2026.12)',
                     title: '분양계약서 인지세 (절반 부담)',
                     amount: contractStampHalf,
                     note: '공급대금 1억 초과~10억 이하(15만 원) 50% 분담 기준 · 계약 시 1회'
                 },
                 {
                     id: 'guide_mid_stamp', year: 2027, month: 6,
-                    timingLabel: '중도금 대출 약정 시 (2027년 중)',
+                    timingLabel: '2. 중도금 대출 약정 시 (2027년 중)',
                     title: '중도금 대출 약정서 인지세 (절반 부담)',
                     amount: midLoanStampHalf,
-                    note: `중도금 대출 원금(${formatMan(midBaseTotal)}) 기준 · 약정 시점 은행 청구 확인`
+                    note: state.useLoan ? `중도금 대출 원금(${formatMan(midBaseTotal)}) 기준 · 약정 시 은행 청구` : '중도금 자납 선택 시 0원'
                 },
                 {
-                    id: 'guide_movein_bundle', year: 2029, month: 5,
-                    timingLabel: '입주·잔금 시점 (2029.05)',
-                    title: '취득세+지방교육세 · 등기비 · 잔금대출 인지세',
-                    amount: (mainTaxAfterDiscount + eduTax + regCost + mortLoanStampHalf),
-                    note: `취득·교육세 ${formatMan(mainTaxAfterDiscount + eduTax)} + 등기비 ${formatMan(regCost)} + 잔금대출 인지세 ${formatKRW(mortLoanStampHalf)}`
+                    id: 'guide_movein_tax', year: 2029, month: 5,
+                    timingLabel: '3. 입주·소유권 이전 시점 (2029.05)',
+                    title: '취득세 + 지방교육세',
+                    amount: (mainTaxAfterDiscount + eduTax),
+                    note: `취득세 ${formatKRW(mainTaxAfterDiscount)} + 지방교육세 ${formatKRW(eduTax)}`
+                },
+                {
+                    id: 'guide_movein_reg', year: 2029, month: 5,
+                    timingLabel: '4. 입주·소유권 이전 시점 (2029.05)',
+                    title: '등기 및 법무사 비용 (추산)',
+                    amount: regCost,
+                    note: '소유권 이전 등기신청수수료 · 채권할인 · 법무사 보수 추산치'
+                },
+                {
+                    id: 'guide_movein_loan_stamp', year: 2029, month: 5,
+                    timingLabel: '5. 입주·잔금 대출 실행 시 (2029.05)',
+                    title: '잔금 대출 약정서 인지세 (절반 부담)',
+                    amount: mortLoanStampHalf,
+                    note: state.applyMortgageToCash ? `잔금 대출 원금(${formatMan(currentLoanAmt)}) 기준 · 약정 시 은행 청구` : '잔금대출 미반영 시 0원'
                 }
             ];
             window.__COST_TIMELINE_GUIDES__ = costTimelineGuides;
@@ -1752,7 +1762,19 @@
                 { id: 'tax_reg', name: '취득세 · 등기 부대비용 (기본 예산)', defaultDate: '2029-05-15', displayDate: '입주 시점', amount: mainTaxAfterDiscount + eduTax + regCost, isMid: false, details: [{ label: '취득·교육세', val: formatKRW(mainTaxAfterDiscount + eduTax) }, { label: '등기 부대비용', val: formatKRW(regCost) }] }
             ];
             window.__CURRENT_SLOTS__ = scheduleSlots;
-
+            if (!window.__CAL_INIT_DONE__) {
+                window.__CAL_INIT_DONE__ = true;
+                const upcoming = scheduleSlots
+                    .filter(s => s.id !== 'down1' && s.id !== 'tax_reg' && s.defaultDate >= todayISO)
+                    .sort((a, b) => a.defaultDate.localeCompare(b.defaultDate))[0];
+                const targetIso = upcoming ? upcoming.defaultDate : (state.targetMoveInDate || todayISO);
+                const [uy, um] = targetIso.split('-').map(Number);
+                if (uy && um) {
+                    state.calYear = uy;
+                    state.calMonth = um;
+                }
+            }
+            
             let cashBeforeMoveIn = down1Amount + down2Amount + mid1Extra;
             if (!state.useLoan) cashBeforeMoveIn += midBaseTotal;
             const cashAtMoveIn = balanceAmount + recordedDeferredInterest;
@@ -1963,42 +1985,27 @@
             const cat = document.getElementById('custom-pay-category').value;
             const amtInput = document.getElementById('custom-pay-amount');
             const memoInput = document.getElementById('custom-pay-memo');
-            const plannedBox = document.getElementById('planned-extra-selector-box');
             const slots = window.__CURRENT_SLOTS__ || [];
 
-            if (cat === '추가부대비용') {
-                plannedBox?.classList.remove('hidden');
-                amtInput.placeholder = '예: 75000';
-                memoInput.placeholder = '예: 예정 부대비용 지출 완료';
-            } else {
-                plannedBox?.classList.add('hidden');
-                if (cat === '예산 외 비용') {
-                    amtInput.value = '';
-                    amtInput.placeholder = '예산에 없던 지출 금액';
-                    memoInput.placeholder = '예: 예산 미편성 항목 메모';
-                } else if (cat === '계약금 1차') {
-                    const s1 = slots.find(s => s.id === 'down1'); if (s1) amtInput.value = s1.amount;
-                } else if (cat === '계약금 2차') {
-                    const s2 = slots.find(s => s.id === 'down2'); if (s2) amtInput.value = s2.amount;
-                } else if (cat === '중도금 1차 (확장·옵션 10%)') {
-                    const sm1 = slots.find(s => s.id === 'mid1'); if (sm1) amtInput.value = state.useLoan ? sm1.extraMid : sm1.amount;
-                } else if (cat === '잔금 납부') {
-                    const sf = slots.find(s => s.id === 'final'); if (sf) amtInput.value = sf.amount;
-                } else if (cat === '취득세 납부') {
-                    const st = slots.find(s => s.id === 'tax_reg'); if (st) amtInput.value = st.amount;
-                }
-            }
-        }
-
-        function onSelectPlannedExtraTarget() {
-            const sel = document.getElementById('planned-extra-target-select');
-            const opt = sel.options[sel.selectedIndex];
-            if (!opt || !opt.value) return;
-            const rem = parseInt(opt.dataset.rem || '0', 10);
-            if (rem > 0) document.getElementById('custom-pay-amount').value = rem;
-            const cleanName = opt.text.split(' (남은 예정')[0];
-            if (!document.getElementById('custom-pay-memo').value.trim()) {
-                document.getElementById('custom-pay-memo').value = `${cleanName} 예정예산 지출`;
+            if (cat === '예산 외 비용') {
+                amtInput.value = '';
+                amtInput.placeholder = '예산에 없던 지출 금액';
+                memoInput.placeholder = '예: 이사비, 가전·가구, 입주청소 등';
+            } else if (cat === '세금 납부') {
+                amtInput.value = '';
+                amtInput.placeholder = '예: 75000 (인지세) 또는 취득세액';
+                memoInput.placeholder = '예: 분양계약서 인지세 / 취득세 납부';
+            } else if (cat === '등기·법무사비') {
+                amtInput.value = 1250000;
+                memoInput.placeholder = '예: 소유권 이전 등기·법무사비';
+            } else if (cat === '계약금 1차') {
+                const s1 = slots.find(s => s.id === 'down1'); if (s1) amtInput.value = s1.amount;
+            } else if (cat === '계약금 2차') {
+                const s2 = slots.find(s => s.id === 'down2'); if (s2) amtInput.value = s2.amount;
+            } else if (cat === '중도금 1차 (확장·옵션 10%)') {
+                const sm1 = slots.find(s => s.id === 'mid1'); if (sm1) amtInput.value = state.useLoan ? sm1.extraMid : sm1.amount;
+            } else if (cat === '잔금 납부') {
+                const sf = slots.find(s => s.id === 'final'); if (sf) amtInput.value = sf.amount;
             }
         }
 
@@ -2011,20 +2018,16 @@
             if (!amtVal || amtVal <= 0) { showToast('금액을 정확히 입력해 주세요!'); return; }
 
             const isDeferred = (catVal === '중도금 이자후불제');
-            const isPlannedCost = (catVal === '추가부대비용');
             const isUnbudgeted = (catVal === '예산 외 비용');
-            const linkedBudgetId = isPlannedCost ? (document.getElementById('planned-extra-target-select')?.value || null) : null;
 
             state.paymentLogs.push({
                 id: 'log_' + Date.now(),
                 date: dateVal,
                 category: catVal,
                 amount: amtVal,
-                memo: memoVal || (isPlannedCost ? '추가부대비용 예산 차감 지출' : (isUnbudgeted ? '예산 외 비용 (총액 합산)' : '직접 입력 기록')),
+                memo: memoVal || (isUnbudgeted ? '예산 외 비용 (총액 합산)' : '기본 예산 내 납부 기록'),
                 linkedSlotId: null,
-                linkedBudgetId,
                 isDeferredInterest: isDeferred,
-                isPlannedAdditionalCost: isPlannedCost,
                 isUnbudgetedExtra: isUnbudgeted
             });
 
@@ -2033,9 +2036,9 @@
             const [y, m] = dateVal.split('-').map(Number);
             if (y && m) { state.calYear = y; state.calMonth = m; }
 
-            showToast(isPlannedCost
-                ? `${dateVal} · 추가부대비용 (${formatKRW(amtVal)}) 예정 예산에서 차감 반영!`
-                : (isUnbudgeted ? `${dateVal} · 예산 외 비용 (${formatKRW(amtVal)}) 총 소요자금에 합산!` : `${dateVal} · ${catVal} 기록 완료!`));
+            showToast(isUnbudgeted
+                ? `${dateVal} · 예산 외 비용 (${formatKRW(amtVal)}) 총 소요자금에 합산!`
+                : `${dateVal} · ${catVal} (${formatKRW(amtVal)}) 납부 기록 완료!`);
             recalculateAll();
         }
 
@@ -2097,6 +2100,16 @@
             renderCalendar(); saveState();
         }
         function jumpToScheduleDate(yr, mo) { state.calYear = yr; state.calMonth = mo; renderCalendar(); saveState(); }
+        function jumpToTargetMoveIn() {
+            const iso = state.targetMoveInDate || '2029-05-15';
+            const [yr, mo] = iso.split('-').map(Number);
+            if (yr && mo) {
+                state.calYear = yr;
+                state.calMonth = mo;
+                renderCalendar();
+                saveState();
+            }
+        }
 
         function renderCalendar() {
             const yr = state.calYear, mo = state.calMonth;
@@ -2132,13 +2145,10 @@
             const items = [];
             monthPaidLogs.forEach(l => {
                 items.push(`<div class="flex items-center justify-between gap-2 bg-emerald-50 border-emerald-200 border rounded-lg px-3 py-2"><span class="font-extrabold text-emerald-800 break-keep">✅ ${l.date} · ${l.category}</span><span class="text-[11px] font-black text-emerald-700 shrink-0">${formatKRW(l.amount)}</span></div>`);
-            });
+});
             monthPlanned.forEach(p => {
                 items.push(`<div class="flex items-center justify-between gap-2 bg-blue-50/80 border-blue-200 border rounded-lg px-3 py-2"><span class="font-extrabold text-[#0e6ca5] break-keep">📌 ${p.defaultDate} · ${p.name.split(' (')[0]}</span><span class="text-[11px] font-bold text-slate-600 shrink-0">예정일</span></div>`);
-            });
-            monthCostGuides.forEach(g => {
-                items.push(`<div class="flex items-center justify-between gap-2 bg-indigo-50/80 border-indigo-200 border rounded-lg px-3 py-2"><div class="min-w-0"><div class="font-extrabold text-indigo-900 break-keep">🧾 ${g.title}</div><div class="text-[10px] text-indigo-700/80">${g.note}</div></div><span class="text-[11px] font-black text-indigo-800 shrink-0">${formatKRW(g.amount)}</span></div>`);
-            });
+});
             evBox.innerHTML = items.length > 0 ? items.join('') : `<div class="text-slate-400 text-center py-1">이달의 입금 기록이나 예정 일정이 없습니다.</div>`;
         }
 
@@ -2252,8 +2262,7 @@
         recalculateAll();
         onCustomCategoryChange();
 
-        if (state.activeTab && state.activeTab !== 'options') {
-            switchTab(state.activeTab);
+            switchTab('home');
         }
     </script>
 </body>
