@@ -2037,8 +2037,6 @@
             const latestLog = logs.length > 0 ? [...logs].sort((a, b) => a.date.localeCompare(b.date))[logs.length - 1] : null;
             return { slot, logs, paidSum, targetAmt, hasAny, isComplete, latestLog };
         }            
-            return state.paymentLogs.find(l => (l.linkedSlotId || getSlotIdByCategory(l.category)) === slotId);
-        }
 
         function toggleSlotPaid(slotId) {
             const idx = state.paymentLogs.findIndex(l => l.linkedSlotId === slotId);
