@@ -2145,10 +2145,10 @@
             const items = [];
             monthPaidLogs.forEach(l => {
                 items.push(`<div class="flex items-center justify-between gap-2 bg-emerald-50 border-emerald-200 border rounded-lg px-3 py-2"><span class="font-extrabold text-emerald-800 break-keep">✅ ${l.date} · ${l.category}</span><span class="text-[11px] font-black text-emerald-700 shrink-0">${formatKRW(l.amount)}</span></div>`);
-});
+            });
             monthPlanned.forEach(p => {
                 items.push(`<div class="flex items-center justify-between gap-2 bg-blue-50/80 border-blue-200 border rounded-lg px-3 py-2"><span class="font-extrabold text-[#0e6ca5] break-keep">📌 ${p.defaultDate} · ${p.name.split(' (')[0]}</span><span class="text-[11px] font-bold text-slate-600 shrink-0">예정일</span></div>`);
-});
+            });
             evBox.innerHTML = items.length > 0 ? items.join('') : `<div class="text-slate-400 text-center py-1">이달의 입금 기록이나 예정 일정이 없습니다.</div>`;
         }
 
