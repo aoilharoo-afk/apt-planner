@@ -2017,7 +2017,12 @@
             if (cat.includes('잔금')) return 'final';
             return null;
         }
+
         function findLogForSlot(slotId) {
+            return state.paymentLogs.find(l => (l.linkedSlotId || getSlotIdByCategory(l.category)) === slotId);
+        }
+
+        function getSlotTargetAmount(slot) {
             if (!slot) return 0;
             return slot.isMid ? (state.useLoan ? (slot.extraMid || 0) : slot.amount) : slot.amount;
         }
@@ -2031,8 +2036,7 @@
             const isComplete = targetAmt > 0 ? paidSum >= targetAmt : hasAny;
             const latestLog = logs.length > 0 ? [...logs].sort((a, b) => a.date.localeCompare(b.date))[logs.length - 1] : null;
             return { slot, logs, paidSum, targetAmt, hasAny, isComplete, latestLog };
-        }
-            
+        }            
             return state.paymentLogs.find(l => (l.linkedSlotId || getSlotIdByCategory(l.category)) === slotId);
         }
 
