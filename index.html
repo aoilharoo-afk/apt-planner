@@ -596,9 +596,9 @@
                             <h3 class="text-base sm:text-lg font-extrabold text-slate-900">💼 기존 보유 자산 입력 (부부 · 카테고리별)</h3>
                             <p class="text-[11px] text-slate-500 mt-0.5">부부 명의와 자산 카테고리를 선택해 여러 항목을 추가할 수 있습니다.</p>
                         </div>
-                        <div class="text-right bg-sky-50 border border-sky-200 px-3 py-2 rounded-xl">
-                            <div class="text-[10px] font-bold text-[#0e6ca5]">현재 가용 순자산</div>
-                            <div id="asset-net-total-display" class="text-sm sm:text-base font-black text-[#0e6ca5]">0원</div>
+                        <div class="w-full bg-sky-50/90 border border-sky-200/90 rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
+                            <span class="text-xs sm:text-sm font-bold text-slate-600 shrink-0">현재 가용 순자산</span>
+                            <span id="total-net-assets" class="text-lg sm:text-2xl font-black text-[#0e6ca5] tabular-nums whitespace-nowrap">0원</span>
                         </div>
                     </div>
 
@@ -1678,7 +1678,7 @@
                 { id: 'mid3', name: '중도금 3차', defaultDate: '2028-03-10', displayDate: '2028.03.10', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 14, details: [{ label: '분양가 중도금', val: formatKRW(floorObj.mid) }] },
                 { id: 'mid4', name: '중도금 4차', defaultDate: '2028-09-11', displayDate: '2028.09.11', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 8, details: [{ label: '분양가 중도금', val: formatKRW(floorObj.mid) }] },
                 { id: 'final', name: '잔금 (분양가 잔금 + 확장·옵션 80%)', defaultDate: '2029-05-15', displayDate: '2029.05 (예정)', amount: balanceAmount, isMid: false, details: [{ label: '분양가 잔금', val: formatKRW(floorObj.balance) }, { label: '확장·옵션 80%', val: formatKRW(bal80 + opt80) }] },
-                { id: 'deferred_interest', name: '중도금 이자후불제', defaultDate: '2029-05-15', displayDate: '입주 시점 (후불제)', amount: recordedDeferredInterest, isMid: false, details: [{ label: '누적 이자후불제', val: formatKRW(recordedDeferredInterest) }] },
+                { id: 'deferred_interest', name: '중도금 이자후불제 (예상 예산)', defaultDate: '2029-05-15', displayDate: '입주 시점 (후불제)', amount: expectedDeferredBudget, isMid: false, details: [{ label: '예상 누적 이자', val: formatKRW(expectedDeferredBudget) }, { label: '현재 기록됨', val: formatKRW(recordedDeferredInterest) }, { label: '예상 잔여', val: formatKRW(remainingDeferredBudget) }] },
                 { id: 'tax_reg', name: '취득세 · 등기 부대비용 (기본 예산)', defaultDate: '2029-05-15', displayDate: '입주 시점', amount: mainTaxAfterDiscount + eduTax + regCost, isMid: false, details: [{ label: '취득·교육세', val: formatKRW(mainTaxAfterDiscount + eduTax) }, { label: '등기 부대비용', val: formatKRW(regCost) }] }
             ];
             window.__CURRENT_SLOTS__ = scheduleSlots;
@@ -1774,7 +1774,8 @@
             document.getElementById('mid-loan-total-interest').textContent = formatKRW(midTotalInterest);
             document.getElementById('mid-interest-breakdown').innerHTML = state.useLoan ? midBreakdownHTML : `<div class="text-slate-400 italic">중도금 자납 선택 시 0원</div>`;
             document.getElementById('loan-deferred-recorded-val').textContent = `현재 ${formatKRW(recordedDeferredInterest)} 기록됨`;
-
+const expectedDeferredBudget = Number(midTotalInterest) || 0;
+const remainingDeferredBudget = Math.max(0, expectedDeferredBudget - recordedDeferredInterest);
             state.loanAmount = currentLoanAmt;
             state.loanRate = parseFloat(document.getElementById('loan-rate-slider').value);
             const months = state.loanYears * 12;
@@ -2124,7 +2125,7 @@
                 const isDef = !!(log.isDeferredInterest || log.category === '중도금 이자후불제');
                 const isUnb = !!(log.isUnbudgetedExtra || log.category === '예산 외 비용' || log.category === '예산 외 추가 지출');
                 const isPln = !!(log.isPlannedAdditionalCost || log.category === '추가부대비용');
-                const highlight = isDef || isUnb || isPln;
+                const highlight = isUnb || isPln;
                 return `
                     <div class="flex items-center justify-between gap-2 ${highlight ? 'bg-amber-50/70 border-amber-200' : 'bg-slate-50 border-slate-200/90'} border rounded-xl px-3.5 py-2.5">
                         <div class="min-w-0">
