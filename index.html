@@ -471,133 +471,120 @@
             </div>
         </section>
 
-        <!-- [탭 3] 종합 자금 요약 · 기존자산 · 저축플랜 -->
+               <!-- [탭 3] 입주 현금 · 내 자산 · 월 저축플랜 -->
         <section id="tab-home" class="tab-panel hidden space-y-5">
+            <!-- 상단 요약 배너: 총 필요 현금 & 월 저축액 -->
             <div class="bg-[#d8eaf1] rounded-2xl p-5 sm:p-6 border border-slate-300/80 shadow-xs">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <span class="text-xs font-extrabold bg-[#0e6ca5] text-white px-2.5 py-1 rounded-lg">종합 자금 · 저축 리포트</span>
-                        <span class="text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-full">신생아 특례 전제 반영</span>
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-900/10">
+                    <div>
+                        <span class="text-xs font-extrabold bg-[#0e6ca5] text-white px-2.5 py-1 rounded-lg">입주 현금 · 저축 리포트</span>
+                        <span id="home-spec-badge" class="text-xs font-bold text-slate-700 ml-2">84A · 현금 기준</span>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span id="home-spec-badge" class="text-xs font-bold text-slate-700">84A 기준층 · 일반라인 · 옵션 0개</span>
-                        <label class="inline-flex items-center gap-1.5 cursor-pointer bg-white/90 px-2.5 py-1 rounded-full border border-slate-300/80">
-                            <input type="checkbox" id="home-midloan-toggle" checked onchange="syncLoanToggle(this.checked)" class="w-3.5 h-3.5 accent-[#0e6ca5] rounded">
-                            <span class="text-[11px] font-extrabold text-slate-800">중도금 대출(60%) 실행</span>
-                        </label>
-                    </div>
+                    <span id="plan-target-date-label" class="text-xs font-extrabold text-[#0e6ca5] bg-white/85 px-2.5 py-1 rounded-full">2029-05-15 기준</span>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-3 pt-3 border-t border-slate-900/10 items-stretch">
-                    <div class="lg:col-span-5 flex flex-col justify-between bg-white/65 rounded-xl p-4 border border-slate-300/60">
-                        <div>
-                            <div class="text-xs text-slate-600 font-semibold">총 취득 소요 자금 (주택공급+세금·등기+추가부대비·예산외비용)</div>
-                            <div class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-1">
-                                <span id="home-grand-total">602,210,400</span><span class="text-base font-bold ml-0.5">원</span>
-                            </div>
-                        </div>
-                        <div class="mt-3 pt-2.5 border-t border-slate-200/80 space-y-1 text-[11px] text-slate-600">
-                            <div class="flex justify-between"><span>· 중도금 대출 원금 (60%)</span><span id="home-mid-principal-note" class="font-bold text-slate-800">354,400,000원</span></div>
-                            <div class="flex justify-between"><span>· 선택 대출 예상 금액 (<span id="home-selected-loan-name">신생아 특례 디딤돌</span>)</span><span id="home-selected-loan-amt" class="font-bold text-[#0e6ca5]">300,000,000원</span></div>
-                            <div class="flex justify-between"><span>· 추가 부대비·예산외·이자 합산액</span><span id="home-deferred-note" class="font-bold text-amber-700">0원</span></div>
-                        </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div class="bg-white/90 rounded-xl p-4 border border-slate-300/70">
+                        <div class="text-xs font-bold text-slate-500">앞으로 필요한 총 현금 (남은 현금)</div>
+                        <div id="home-cash-remain-amount" class="text-2xl font-black text-slate-900 mt-1">250,070,200원</div>
+                        <div class="text-[11px] text-slate-500 mt-1">입주 전 남은 현금 + 입주 시점 현금</div>
                     </div>
 
-                    <div class="lg:col-span-7 bg-white/90 rounded-xl p-4 border border-slate-300/70 flex flex-col justify-between space-y-2.5">
-                        <div>
-                            <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
-                                <span>현재까지 납부 완료액</span>
-                                <span id="home-paid-pct" class="text-[#0e6ca5] font-extrabold">0.0% 완료</span>
-                            </div>
-                            <div class="flex flex-wrap items-baseline justify-between gap-2">
-                                <span id="home-paid-amount" class="text-lg font-black text-slate-900">0원</span>
-                                <span class="text-xs font-bold text-slate-500">전체 남은 돈 <strong id="home-remain-amount" class="text-slate-900">602,210,400원</strong></span>
-                            </div>
+                    <div class="bg-white/90 rounded-xl p-4 border border-slate-300/70">
+                        <div class="text-xs font-bold text-slate-500">필요현금 − 내 자산 (추가 모을 돈)</div>
+                        <div id="plan-additional-needed" class="text-2xl font-black text-[#0e6ca5] mt-1">250,070,200원</div>
+                        <div class="text-[11px] text-slate-500 mt-1">현재 가용 순자산 <strong id="plan-asset-total" class="text-slate-800">0원</strong> 차감</div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-4 border-2 border-[#0e6ca5]/40">
+                        <div class="flex items-center justify-between text-xs font-extrabold text-[#0e6ca5]">
+                            <span>입주까지 월 모아야 할 금액</span>
+                            <span>남은 <span id="plan-months-left">29</span>개월</span>
                         </div>
-                        <div class="bg-[#d8eaf1]/75 border border-[#0e6ca5]/25 rounded-xl p-3">
-                            <div class="flex flex-wrap items-center justify-between gap-1">
-                                <span id="home-cash-remain-label" class="text-xs font-extrabold text-[#0e6ca5]">대출 제외 실제 필요 현금 (남은 돈 기준)</span>
-                                <button type="button" onclick="switchTab('loan')" class="text-[11px] font-bold text-[#0e6ca5] underline">대출 조건 조정 →</button>
-                            </div>
-                            <div class="flex flex-wrap items-baseline justify-between gap-2 mt-1">
-                                <span id="home-cash-remain-amount" class="text-xl sm:text-2xl font-black text-[#0e6ca5]">302,210,400원</span>
-                                <span id="home-cash-remain-sub" class="text-[11px] font-semibold text-slate-600">중도금대출 + 잔금대출 중복 차감 방지 적용</span>
-                            </div>
+                        <div class="text-2xl font-black text-[#0e6ca5] mt-1">
+                            월 <span id="plan-monthly-saving">8,623,110</span>원
                         </div>
+                        <div id="plan-guide-note" class="text-[11px] text-slate-500 mt-1">추가 준비 필요액을 남은 개월로 나눈 금액</div>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-[11px] font-extrabold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">1단계 · 입주 전 계약~중도</span>
-                            <button type="button" onclick="switchTab('schedule')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">달력·체크 →</button>
+            <!-- 중단 2카드: 입주 전 시기별 현금 / 입주 시점 필요 현금 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- ① 입주 전 시기별 준비 현금 -->
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">1단계 · 입주 전 시기별</span>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">입주 전 준비 현금 (계약금·중도 현금분)</h3>
                         </div>
-                        <div class="text-sm font-bold text-slate-700">입주 전 필요 현금 (계약금+확장·옵션 20%)</div>
-                        <div id="home-step1-cash" class="text-2xl font-black text-slate-900 mt-1">30,620,000원</div>
+                        <button type="button" onclick="switchTab('schedule')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">납부달력 →</button>
                     </div>
-                   <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
-                        <div class="flex justify-between">
-                            <span id="home-step1-down1-label">계약금 1차 (아파트1천만 + 확장10%)</span>
-                            <span id="home-step1-down1" class="font-semibold text-slate-700">10,480,000원</span>
+
+                    <div class="flex items-baseline justify-between bg-slate-50 rounded-xl px-4 py-3 border border-slate-200/80">
+                        <span class="text-xs font-bold text-slate-600">앞으로 낼 입주 전 현금</span>
+                        <span id="home-step1-cash" class="text-xl font-black text-slate-900">19,480,000원</span>
+                    </div>
+
+                    <div class="space-y-2 text-xs pt-1">
+                        <div class="flex justify-between py-1 border-b border-slate-100">
+                            <span id="home-step1-down1-label">계약금 1차 (계약 시)</span>
+                            <span id="home-step1-down1" class="font-bold text-slate-800">10,480,000원</span>
                         </div>
-                        <div class="flex justify-between">
-                            <span id="home-step1-down2-label">계약금 2차 (아파트잔여 + 옵션10%)</span>
-                            <span id="home-step1-down2" class="font-semibold text-slate-700">19,000,000원</span>
+                        <div class="flex justify-between py-1 border-b border-slate-100">
+                            <span id="home-step1-down2-label">계약금 2차 (2027.02)</span>
+                            <span id="home-step1-down2" class="font-bold text-slate-800">19,000,000원</span>
                         </div>
-                        <div class="flex justify-between">
-                            <span id="home-step1-opt10-label">중도금 1차 시 (확장·옵션 중도 10%)</span>
-                            <span id="home-step1-opt10" class="font-semibold text-blue-600">480,000원</span>
+                        <div class="flex justify-between py-1">
+                            <span id="home-step1-opt10-label">중도금 시기 현금분 (확장·옵션 등)</span>
+                            <span id="home-step1-opt10" class="font-bold text-[#0e6ca5]">480,000원</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-5 border-2 border-[#3B82F6]/60 shadow-xs flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
+                <!-- ② 입주 시점 필요 현금 -->
+                <div class="bg-white rounded-2xl p-5 border-2 border-[#3B82F6]/50 shadow-xs space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                        <div>
                             <span class="text-[11px] font-extrabold text-[#0e6ca5] bg-blue-50 px-2.5 py-0.5 rounded-full">2단계 · 입주 시점 (2029.05)</span>
-                            <button type="button" onclick="switchTab('tax')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">세금·부대비 →</button>
+                            <h3 class="text-base font-extrabold text-slate-900 mt-1">입주 시점 준비 현금 (잔금·후불이자·세금)</h3>
                         </div>
-                        <div class="text-sm font-bold text-slate-700">입주 시 총 필요 자금 (잔금+세금·부대비+이자)</div>
-                        <div id="home-step2-cash" class="text-2xl font-black text-[#0e6ca5] mt-1">217,190,400원</div>
+                        <button type="button" onclick="switchTab('tax')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">세금·부대비 →</button>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
-                        <div class="flex justify-between"><span>분양가 잔금 + 확장·옵션 80%</span><span id="home-step2-bal" class="font-semibold text-slate-700">211,380,000원</span></div>
-                        <div class="flex justify-between"><span>취득세 + 등기비 + 추가부대비 + 예산외</span><span id="home-step2-tax" class="font-semibold text-slate-700">5,810,400원</span></div>
-                        <div class="flex justify-between"><span>중도금 이자후불제 기록액</span><span id="home-step2-deferred" class="font-semibold text-amber-700">0원</span></div>
-                    </div>
-                </div>
 
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">3단계 · 입주 후 매월 지출</span>
-                            <button type="button" onclick="switchTab('loan')" class="text-[11px] font-bold text-[#0e6ca5] hover:underline">대출 설정 →</button>
-                        </div>
-                        <div class="text-sm font-bold text-slate-700">예상 월 대출 원리금 상환액</div>
-                        <div id="home-step3-monthly" class="text-2xl font-black text-slate-900 mt-1">1,233,012원<span class="text-xs font-semibold text-slate-500"> /월</span></div>
+                    <div class="flex items-baseline justify-between bg-sky-50/70 rounded-xl px-4 py-3 border border-sky-200/80">
+                        <span class="text-xs font-bold text-[#0e6ca5]">입주 시점 필요 현금 합계</span>
+                        <span id="home-step2-cash" class="text-xl font-black text-[#0e6ca5]">230,590,200원</span>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
-                        <div class="flex justify-between"><span>예상 입주 대출 원금</span><span id="home-step3-principal" class="font-semibold text-slate-700">300,000,000원</span></div>
-                        <div class="flex justify-between"><span>적용 금리 · 기간</span><span id="home-step3-terms" class="font-semibold text-slate-700">연 2.8% · 30년</span></div>
-                        <div class="flex justify-between"><span>대출 차감 후 총 소요자금</span><span id="home-step3-netcash" class="font-extrabold text-[#0e6ca5]">302,210,400원</span></div>
+
+                    <div class="space-y-2 text-xs pt-1">
+                        <div class="flex justify-between py-1 border-b border-slate-100">
+                            <span class="text-slate-600">잔금 (분양가 잔금 + 확장·옵션 80%)</span>
+                            <span id="home-step2-bal" class="font-bold text-slate-800">206,640,000원</span>
+                        </div>
+                        <div class="flex justify-between py-1 border-b border-slate-100">
+                            <span class="text-slate-600">중도금 이자후불제</span>
+                            <span id="home-step2-deferred" class="font-bold text-amber-700">18,249,000원</span>
+                        </div>
+                        <div class="flex justify-between py-1">
+                            <span class="text-slate-600">세금 · 등기 · 부대비용</span>
+                            <span id="home-step2-tax" class="font-bold text-slate-800">5,701,200원</span>
+                        </div>
                     </div>
                 </div>
             </div>
 
+            <!-- 하단: 내 자산 & 저축 목표 계산 -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
                         <div>
-                            <span class="text-[11px] font-extrabold text-blue-600 uppercase">EXISTING ASSETS · COUPLE</span>
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">💼 기존 보유 자산 입력 (부부 · 카테고리별)</h3>
-                            <p class="text-[11px] text-slate-500 mt-0.5">부부 명의와 자산 카테고리를 선택해 여러 항목을 추가할 수 있습니다.</p>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">💼 내 자산 (기존 보유 자산)</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">입력한 순자산이 입주 시점까지 필요한 현금에서 차감됩니다.</p>
                         </div>
-                        <div class="w-full bg-sky-50/90 border border-sky-200/90 rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
-                            <span class="text-xs sm:text-sm font-bold text-slate-600 shrink-0">현재 가용 순자산</span>
-                            <span id="total-net-assets" class="text-lg sm:text-2xl font-black text-[#0e6ca5] tabular-nums whitespace-nowrap">0원</span>
+                        <div class="w-full bg-sky-50/90 border border-sky-200/90 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+                            <span class="text-xs sm:text-sm font-bold text-slate-600">현재 내 자산 합계</span>
+                            <span id="total-net-assets" class="text-lg sm:text-2xl font-black text-[#0e6ca5] tabular-nums">0원</span>
                         </div>
                     </div>
 
@@ -623,7 +610,7 @@
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-600 mb-1">항목명</label>
-                                <input type="text" id="asset-name-input" placeholder="예: 비상금 통장 / ISA" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold bg-white">
+                                <input type="text" id="asset-name-input" placeholder="예: 비상금 통장" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold bg-white">
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-600 mb-1">금액 (원)</label>
@@ -632,7 +619,7 @@
                         </div>
                         <div class="flex items-center justify-between gap-2 pt-1">
                             <div id="asset-owner-summary" class="text-[11px] text-slate-600 font-semibold">공동 0원 · 아내 0원 · 남편 0원</div>
-                            <button type="button" onclick="addAssetItem()" class="bg-[#0e6ca5] hover:bg-[#0b5684] text-white text-xs font-extrabold px-4 py-2 rounded-lg shadow-2xs transition">+ 자산 셀 추가</button>
+                            <button type="button" onclick="addAssetItem()" class="bg-[#0e6ca5] hover:bg-[#0b5684] text-white text-xs font-extrabold px-4 py-2 rounded-lg transition">+ 자산 추가</button>
                         </div>
                     </div>
                     <div id="asset-items-list" class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs"></div>
@@ -640,42 +627,27 @@
 
                 <div class="lg:col-span-5 bg-[#d8eaf1] rounded-2xl p-5 border border-slate-300/80 shadow-xs space-y-4">
                     <div>
-                        <span class="text-[11px] font-extrabold text-[#0e6ca5] uppercase">PRE-MOVEIN SAVINGS PLAN</span>
-                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🎯 입주 전 준비금액 · 월별 저축액</h3>
-                        <p class="text-[11px] text-slate-600 mt-0.5">가용자금 · 대출가능액 · 주택총액 · 필요현금을 종합 반영합니다.</p>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🎯 필요현금 − 내자산 = 월 저축액</h3>
+                        <p class="text-[11px] text-slate-600 mt-0.5">목표일까지 남은 개월 수 기준으로 매월 모아야 할 현금을 계산합니다.</p>
                     </div>
+
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="block text-[10px] font-bold text-slate-700 mb-1">입주 목표일</label>
                             <input type="date" id="target-movein-date" onchange="updateTargetMoveInDate(this.value)" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold bg-white">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold text-slate-700 mb-1">입주 전 현금 투입 비중 (%)</label>
+                            <label class="block text-[10px] font-bold text-slate-700 mb-1">저축 반영 비율 (%)</label>
                             <input type="number" id="pre-movein-cash-ratio" min="0" max="100" step="5" value="100" onchange="updatePreMoveInRatio(this.value)" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold bg-white">
                         </div>
                     </div>
+
                     <div class="bg-white/90 rounded-xl p-3.5 border border-slate-300/70 space-y-1.5 text-xs">
-                        <div class="flex justify-between"><span class="text-slate-600">① 주택 총 소요자금 (옵션·세금·추가부대비 포함)</span><span id="plan-house-total" class="font-bold text-slate-900">602,210,400원</span></div>
-                        <div class="flex justify-between"><span class="text-slate-600">② 예상 입주 대출 가능/희망액</span><span id="plan-loan-total" class="font-bold text-[#0e6ca5]">300,000,000원</span></div>
-                        <div class="flex justify-between"><span class="text-slate-600">③ 기납부 완료액</span><span id="plan-paid-total" class="font-bold text-emerald-700">0원</span></div>
-                        <div class="flex justify-between"><span class="text-slate-600">④ 현재 가용 순자산 (입력 자산 합계)</span><span id="plan-asset-total" class="font-bold text-slate-900">0원</span></div>
-                        <div class="pt-1.5 border-t border-slate-200 flex justify-between"><span class="font-extrabold text-slate-800">⑤ 대출 제외 실제 필요 현금 (총액 기준)</span><span id="plan-actual-cash-needed" class="font-black text-[#0e6ca5]">302,210,400원</span></div>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 border-2 border-[#0e6ca5]/30 space-y-2.5">
-                        <div>
-                            <div class="text-[11px] font-bold text-slate-500">현재 가용자금·기납부 반영 후 추가 준비 필요액</div>
-                            <div id="plan-additional-needed" class="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">302,210,400원</div>
-                        </div>
-                        <div class="pt-2.5 border-t border-slate-100">
-                            <div class="flex items-center justify-between text-[11px] font-bold text-[#0e6ca5]">
-                                <span>입주까지 남은 기간: <span id="plan-months-left">29</span>개월</span>
-                                <span id="plan-target-date-label">2029.05.15 기준</span>
-                            </div>
-                            <div class="text-xl sm:text-2xl font-black text-[#0e6ca5] mt-1">
-                                월 <span id="plan-monthly-saving">10,421,049</span>원 <span class="text-xs font-bold text-slate-600">저축 필요</span>
-                            </div>
-                            <p id="plan-guide-note" class="text-[11px] text-slate-500 mt-1 leading-relaxed"></p>
-                        </div>
+                        <div class="flex justify-between"><span class="text-slate-600">① 입주 전 남은 현금</span><span id="plan-pre-cash-remaining" class="font-bold text-slate-900">19,480,000원</span></div>
+                        <div class="flex justify-between"><span class="text-slate-600">② 입주 시점 필요 현금</span><span id="plan-movein-cash-total" class="font-bold text-slate-900">230,590,200원</span></div>
+                        <div class="flex justify-between"><span class="text-slate-600">③ 총 필요 현금 (①+②)</span><span id="plan-house-total" class="font-extrabold text-slate-900">250,070,200원</span></div>
+                        <div class="flex justify-between"><span class="text-slate-600">④ 내 자산 합계</span><span id="plan-asset-sub" class="font-bold text-[#0e6ca5]">0원</span></div>
+                        <div class="pt-1.5 border-t border-slate-200 flex justify-between"><span class="font-extrabold text-slate-800">⑤ 앞으로 모을 현금 (③−④)</span><span id="plan-actual-cash-needed" class="font-black text-[#0e6ca5]">250,070,200원</span></div>
                     </div>
                 </div>
             </div>
@@ -1879,14 +1851,17 @@ const remainingDeferredBudget = Math.max(0, expectedDeferredBudget - recordedDef
             document.getElementById('asset-owner-summary').textContent = `공동 ${formatMan(jointAssets)} · 아내 ${formatMan(wifeAssets)} · 남편 ${formatMan(husbandAssets)}`;
             renderAssetsList();
 
-            const ratioFactor = (state.preMoveInCashRatio || 100) / 100;
-            const targetCashForPlan = Math.round(cashNeededRemaining * ratioFactor);
-            const additionalNeeded = Math.max(0, targetCashForPlan - Math.max(0, netAssetsTotal));
-
-            const targetDate = new Date(state.targetMoveInDate || '2029-05-15');
-            const nowDate = new Date();
-            const monthsDiff = Math.max(1, (targetDate.getFullYear() - nowDate.getFullYear()) * 12 + (targetDate.getMonth() - nowDate.getMonth()));
-            const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
+            const remainingPreMoveInCash = Math.max(0, down1Amount - getSlotPaymentSummary('down1').paidSum)
+    + Math.max(0, down2Amount - getSlotPaymentSummary('down2').paidSum)
+    + Math.max(0, mid1Extra - getSlotPaymentSummary('mid1').paidSum);
+const moveInCashNeeded = balanceAmount + recordedDeferredInterest + totalTaxAndAllExtras;
+const totalCashNeededAll = remainingPreMoveInCash + moveInCashNeeded;
+const ratioFactor = (state.preMoveInCashRatio || 100) / 100;
+const additionalNeeded = Math.max(0, Math.round(totalCashNeededAll * ratioFactor) - Math.max(0, netAssetsTotal));
+const targetDate = new Date(state.targetMoveInDate || '2029-05-15');
+const nowDate = new Date();
+const monthsDiff = Math.max(1, (targetDate.getFullYear() - nowDate.getFullYear()) * 12 + (targetDate.getMonth() - nowDate.getMonth()));
+const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
 
             document.getElementById('home-spec-badge').textContent = `84A ${floorObj.label} · ${state.balconyPrice === 4800000 ? '특수라인' : '일반라인'} · 옵션 ${selectedTags.length}개`;
             document.getElementById('home-grand-total').textContent = totalAllExpenses.toLocaleString('ko-KR');
