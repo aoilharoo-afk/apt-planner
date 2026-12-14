@@ -296,10 +296,6 @@
                     <div>
                         <div class="flex flex-wrap items-center gap-2 mb-1">
                             <span class="inline-block text-[11px] font-extrabold text-[#0e6ca5] bg-white/85 px-2.5 py-0.5 rounded-full">💰 납부 금액 기준 진행률</span>
-                            <label class="inline-flex items-center gap-1.5 cursor-pointer bg-white/90 px-2.5 py-0.5 rounded-full border border-slate-300/80">
-                                <input type="checkbox" id="sched-loan-toggle" checked onchange="syncLoanToggle(this.checked)" class="w-3.5 h-3.5 accent-[#0e6ca5] rounded">
-                                <span class="text-[11px] font-extrabold text-slate-800">중도금 대출(60%) 실행</span>
-                            </label>
                         </div>
                         <h2 class="text-xl sm:text-2xl font-black text-slate-900">
                             납부 완료 <span id="paid-total-display" class="text-[#0e6ca5]">0원</span>
@@ -433,10 +429,6 @@
                                 <h3 class="text-base font-extrabold text-slate-900">회차별 현금 납부 체크리스트</h3>
                                 <p class="text-[11px] text-slate-500">체크박스를 누르면 왼쪽에 선택된 날짜로 즉시 '납부 완료' 처리됩니다.</p>
                             </div>
-                            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl shrink-0 self-start sm:self-auto">
-                                <input type="checkbox" id="loan-toggle" checked onchange="syncLoanToggle(this.checked)" class="w-4 h-4 accent-[#0e6ca5] rounded">
-                                <span class="text-xs font-bold text-slate-700">중도금(60%) 대출 실행</span>
-                            </label>
                         </div>
 
                         <div class="space-y-2 mb-4">
@@ -749,10 +741,16 @@
         <section id="tab-loan" class="tab-panel hidden space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                 <div class="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
-                    <div>
-                        <span class="text-[11px] font-extrabold text-blue-600 uppercase">PART A · 중도금 대출 & 이자후불제</span>
-                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">중도금 대출 이자 & 이자후불제</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">예상 금리 시뮬레이션 및 실제 발생한 이자후불제 금액 기록</p>
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-blue-600 uppercase">PART A · 중도금 대출 & 이자후불제</span>
+                            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">중도금 대출 이자 & 이자후불제</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">예상 금리 시뮬레이션 및 실제 발생한 이자후불제 금액 기록</p>
+                        </div>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer bg-slate-100 px-3 py-1.5 rounded-xl shrink-0">
+                            <input type="checkbox" id="mid-loan-toggle" checked onchange="syncLoanToggle(this.checked)" class="w-4 h-4 accent-[#0e6ca5] rounded">
+                            <span class="text-xs font-bold text-slate-700">중도금(60%) 대출 실행</span>
+                        </label>
                     </div>
                     <div>
                         <div class="flex justify-between text-xs font-bold mb-1.5">
@@ -1364,7 +1362,7 @@
         // =========================================================================
         function syncLoanToggle(checked) {
             state.useLoan = !!checked;
-            ['loan-toggle', 'sched-loan-toggle'].forEach(id => {
+            ['mid-loan-toggle'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.checked = state.useLoan;
             });
@@ -2373,8 +2371,7 @@ const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
         // 8. 초기 부팅
         // =========================================================================
         loadState();
-        document.getElementById('loan-toggle').checked = state.useLoan;
-        document.getElementById('sched-loan-toggle').checked = state.useLoan;
+        const midLoanEl = document.getElementById('mid-loan-toggle'); if (midLoanEl) midLoanEl.checked = state.useLoan;
         document.getElementById('apply-mortgage-toggle').checked = state.applyMortgageToCash;
         document.getElementById('mid-rate-slider').value = state.midRate;
         document.getElementById('loan-amount-slider').value = state.loanAmount;
