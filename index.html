@@ -404,15 +404,7 @@
                 </div>
 
                 <div class="lg:col-span-7 space-y-4">
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
-                        <div class="flex items-center justify-between mb-3">
-                            <div>
-                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">📊 항목별 계약금 · 납부 비율 상세표</h3>
-                                <p class="text-[11px] text-slate-500 mt-0.5">아파트값 · 발코니 확장비 · 유상옵션 각각의 계약금과 납부 금액입니다.</p>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+                   <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
                         <div class="flex items-center justify-between mb-3">
                             <div>
                                 <h3 class="text-sm sm:text-base font-extrabold text-slate-900">📊 회차별 · 항목별 납부 구조표</h3>
@@ -421,14 +413,14 @@
                         </div>
 
                         <div class="overflow-x-auto rounded-xl border border-slate-200">
-                            <table class="w-full text-xs border-collapse text-right">
+                            <table class="w-full text-[11px] sm:text-xs border-collapse text-right">
                                 <thead>
                                     <tr class="bg-slate-100/90 text-slate-700 border-b border-slate-200">
-                                        <th class="py-2.5 px-3 text-left font-extrabold whitespace-nowrap">납부 회차</th>
-                                        <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap">아파트</th>
-                                        <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap text-[#0e6ca5]">확장비</th>
-                                        <th class="py-2.5 px-2.5 font-extrabold whitespace-nowrap text-indigo-700">유상옵션</th>
-                                        <th class="py-2.5 px-3 font-black whitespace-nowrap text-slate-900 bg-slate-200/60">회차 합계</th>
+                                        <th class="py-2 px-2 text-left font-extrabold whitespace-nowrap">납부 회차</th>
+                                        <th class="py-2 px-2 font-extrabold whitespace-nowrap">아파트</th>
+                                        <th class="py-2 px-2 font-extrabold whitespace-nowrap text-[#0e6ca5]">확장비</th>
+                                        <th class="py-2 px-2 font-extrabold whitespace-nowrap text-indigo-700">유상옵션</th>
+                                        <th class="py-2 px-2 font-black whitespace-nowrap text-slate-900 bg-slate-200/60">회차 합계</th>
                                     </tr>
                                 </thead>
                                 <tbody id="payment-matrix-tbody" class="divide-y divide-slate-100"></tbody>
@@ -448,18 +440,18 @@
                             </label>
                         </div>
 
-                        <div class="grid grid-cols-3 gap-2 mb-4">
-                            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-                                <div class="text-[10px] font-semibold text-slate-500">입주 전 필요 현금</div>
-                                <div id="sched-before-cash" class="text-xs sm:text-sm font-black text-slate-900 mt-0.5">30,620,000원</div>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+                                <span class="text-xs font-bold text-slate-600 shrink-0">입주 전 필요 현금</span>
+                                <span id="sched-before-cash" class="text-xs sm:text-sm font-black text-slate-900 tabular-nums whitespace-nowrap">30,620,000원</span>
                             </div>
-                            <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5">
-                                <div class="text-[10px] font-semibold text-[#0e6ca5]">입주 시 잔금 (29.05)</div>
-                                <div id="sched-movein-cash" class="text-xs sm:text-sm font-black text-[#0e6ca5] mt-0.5">211,380,000원</div>
+                            <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+                                <span class="text-xs font-bold text-slate-600 shrink-0">입주 시 잔금 (29.05)</span>
+                                <span id="sched-movein-cash" class="text-xs sm:text-sm font-black text-slate-900 tabular-nums whitespace-nowrap">211,380,000원</span>
                             </div>
-                            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5">
-                                <div class="text-[10px] font-semibold text-slate-500">세금·등기+추가부대비</div>
-                                <div id="sched-tax-cash" class="text-xs sm:text-sm font-black text-slate-900 mt-0.5">5,810,400원</div>
+                            <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+                                <span class="text-xs font-bold text-slate-600 shrink-0">세금·등기+추가부대비</span>
+                                <span id="sched-tax-cash" class="text-xs sm:text-sm font-black text-slate-900 tabular-nums whitespace-nowrap">5,810,400원</span>
                             </div>
                         </div>
 
@@ -715,29 +707,6 @@
                         </div>
                     </div>
 
-                    <!-- 방식 A: 예정된 추가부대비용 예산 잡기 (지출 기록 시 자동 차감) -->
-                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3">
-                        <div>
-                            <span class="text-[11px] font-extrabold text-indigo-600 uppercase">PLANNED ADDITIONAL COSTS (METHOD A)</span>
-                            <h3 class="text-base font-extrabold text-slate-900">🧾 추가부대비용 예산 편성 (지출 시 자동 차감)</h3>
-                            <p class="text-[11px] text-slate-500 mt-0.5">
-                                미리 예상해 둔 부대비용(인지세, 이사비, 입주청소, 가전·가구, 관리비 예치금 등)을 등록하세요. 나중에 [② 납부달력]에서 <strong>「추가부대비용」</strong>으로 지출 기록을 남기면 <strong>예산에서 차감(완료 전환)</strong>되어 이중 합산되지 않습니다.
-                            </p>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <div class="sm:col-span-2">
-                                <input type="text" id="extra-budget-name" placeholder="예: 중도금대출 인지세 / 이사비 / 입주청소" class="w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-semibold">
-                            </div>
-                            <div class="flex gap-1.5">
-                                <input type="number" id="extra-budget-amount" placeholder="금액(원)" class="w-full min-w-0 text-xs border border-slate-300 rounded-lg px-2.5 py-2 font-bold">
-                                <button type="button" onclick="addPlannedExtraBudget()" class="bg-[#0e6ca5] hover:bg-[#0b5684] text-white text-xs font-extrabold px-3 py-2 rounded-lg shrink-0 transition">+ 추가</button>
-                            </div>
-                        </div>
-
-                        <div id="extra-budget-list" class="space-y-1.5 text-xs"></div>
-                    </div>
-                </div>
 
                 <!-- 우측: 세금·등기·추가부대비용 요약 + 시기별 타임라인 -->
                 <div class="lg:col-span-6 space-y-4">
@@ -1088,6 +1057,7 @@
             loanMethod: 'equal_pi',
             calYear: todayObj.getFullYear(),
             calMonth: todayObj.getMonth() + 1,
+            selectedCalDate: null,
             paymentLogs: [],
             plannedExtraBudgets: [],
             assets: [],
@@ -1355,113 +1325,7 @@
         // =========================================================================
         // 5. 방식 A: 추가부대비용 예산 편성(지출 시 차감) & 자산 관리
         // =========================================================================
-        function addPlannedExtraBudget() {
-            const nameInput = document.getElementById('extra-budget-name');
-            const amtInput = document.getElementById('extra-budget-amount');
-            const name = nameInput.value.trim();
-            const amt = parseInt(amtInput.value, 10);
-            if (!name || !amt || amt <= 0) {
-                showToast('부대비용 항목명과 금액을 입력해 주세요!');
-                return;
-            }
-            state.plannedExtraBudgets.push({
-                id: 'eb_' + Date.now(),
-                name,
-                budgetAmount: amt,
-                spentAmount: 0
-            });
-            nameInput.value = '';
-            amtInput.value = '';
-            showToast(`'${name}' 추가부대비용 예산이 추가되었습니다.`);
-            recalculateAll();
-        }
-
-        function deletePlannedExtraBudget(id) {
-            state.plannedExtraBudgets = state.plannedExtraBudgets.filter(b => b.id !== id);
-            showToast('예정 추가부대비용 항목이 삭제되었습니다.');
-            recalculateAll();
-        }
-
-        function computePlannedExtraStats() {
-            const items = state.plannedExtraBudgets || [];
-            const spentByBudgetId = {};
-            let unlinkedPlannedSpent = 0;
-
-            state.paymentLogs.forEach(log => {
-                const isPlannedCostLog = !!(log.isPlannedAdditionalCost || log.category === '추가부대비용');
-                if (!isPlannedCostLog) return;
-                const amt = Number(log.amount) || 0;
-                if (log.linkedBudgetId && items.some(it => it.id === log.linkedBudgetId)) {
-                    spentByBudgetId[log.linkedBudgetId] = (spentByBudgetId[log.linkedBudgetId] || 0) + amt;
-                } else {
-                    unlinkedPlannedSpent += amt;
-                }
-            });
-
-            let totalOriginalBudget = 0;
-            let totalSpent = unlinkedPlannedSpent;
-            let totalRemainingBudget = 0;
-
-            const enriched = items.map(it => {
-                const orig = Number(it.budgetAmount ?? it.amount) || 0;
-                const spent = spentByBudgetId[it.id] || 0;
-                const rem = Math.max(0, orig - spent);
-                totalOriginalBudget += orig;
-                totalSpent += spent;
-                totalRemainingBudget += rem;
-                return { ...it, orig, spent, rem };
-            });
-
-            // 직접 입력으로 '추가부대비용' 로그가 남았을 경우 차감 반영
-            if (items.length === 0 && unlinkedPlannedSpent > 0) {
-                totalSpent = unlinkedPlannedSpent;
-            } else if (unlinkedPlannedSpent > 0) {
-                totalRemainingBudget = Math.max(0, totalRemainingBudget - unlinkedPlannedSpent);
-            }
-
-            return { enriched, totalOriginalBudget, totalSpent, totalRemainingBudget };
-        }
-
-        function renderPlannedExtraBudgets(stats) {
-            const container = document.getElementById('extra-budget-list');
-            if (!stats || stats.enriched.length === 0) {
-                container.innerHTML = `<div class="text-slate-400 italic text-center py-2.5 border border-dashed border-slate-200 rounded-lg">등록된 추가부대비용 예산이 없습니다. (예산에 없는 지출은 납부달력에서 '예산 외 비용'으로 등록)</div>`;
-            } else {
-                container.innerHTML = stats.enriched.map(item => {
-                    const isDone = item.rem === 0 && item.orig > 0;
-                    return `
-                        <div class="flex items-center justify-between gap-2 ${isDone ? 'bg-slate-50 border-slate-200' : 'bg-indigo-50/60 border-indigo-200/80'} border rounded-lg px-3 py-2">
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="font-bold ${isDone ? 'line-through text-slate-400' : 'text-slate-800'}">${item.name}</span>
-                                    ${item.spent > 0 ? `<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">지출 ${formatKRW(item.spent)}</span>` : ''}
-                                </div>
-                                <div class="text-[10px] text-slate-500 mt-0.5">편성 ${formatKRW(item.orig)} · 남은 예정 ${formatKRW(item.rem)}</div>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <span class="font-black ${isDone ? 'text-slate-400' : 'text-indigo-700'}">${formatKRW(item.rem)}</span>
-                                <button type="button" onclick="deletePlannedExtraBudget('${item.id}')" class="text-slate-400 hover:text-rose-600 font-bold">✕</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            // 납부달력 드롭다운도 최신 잔여 예정 예산으로 갱신
-            const sel = document.getElementById('planned-extra-target-select');
-            if (sel) {
-                const prevVal = sel.value;
-                sel.innerHTML = `<option value="">-- 직접 입력 (예정 부대비용 총액에서 차감) --</option>` +
-                    stats.enriched.filter(i => i.rem > 0).map(i =>
-                        `<option value="${i.id}" data-rem="${i.rem}">${i.name} (남은 예정 ${formatKRW(i.rem)})</option>`
-                    ).join('');
-                if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
-                    sel.value = prevVal;
-                }
-            }
-        }
-
-        function addAssetItem() {
+            function addAssetItem() {
             const owner = document.getElementById('asset-owner-input').value;
             const category = document.getElementById('asset-category-input').value;
             const nameInput = document.getElementById('asset-name-input');
@@ -1746,14 +1610,14 @@
                 {
                     id: 'guide_contract_stamp', year: 2026, month: 12,
                     timingLabel: '1. 계약 시점 (2026.12)',
-                    title: '분양계약서 인지세 (절반 부담)',
+                    title: '분양계약서 인지세 (본인부담 50%)',
                     amount: contractStampHalf,
                     note: '공급대금 1억 초과~10억 이하(15만 원) 50% 분담 기준 · 계약 시 1회'
                 },
                 {
                     id: 'guide_mid_stamp', year: 2027, month: 6,
                     timingLabel: '2. 중도금 대출 약정 시 (2027년 중)',
-                    title: '중도금 대출 약정서 인지세 (절반 부담)',
+                    title: '중도금 대출 약정서 인지세 (본인부담 50%)',
                     amount: midLoanStampHalf,
                     note: state.useLoan ? `중도금 대출 원금(${formatMan(midBaseTotal)}) 기준 · 약정 시 은행 청구` : '중도금 자납 선택 시 0원'
                 },
@@ -1762,7 +1626,9 @@
                     timingLabel: '3. 입주·소유권 이전 시점 (2029.05)',
                     title: '취득세 + 지방교육세',
                     amount: (mainTaxAfterDiscount + eduTax),
-                    note: `취득세 ${formatKRW(mainTaxAfterDiscount)} + 지방교육세 ${formatKRW(eduTax)}`
+                    note: state.taxType === 'first'
+                        ? `취득세 ${formatKRW(mainTaxAfterDiscount)} (생애최초 -${formatKRW(Math.min(rawMainTax, discountTax))} 반영) + 지방교육세 ${formatKRW(eduTax)}`
+                        : `취득세 ${formatKRW(mainTaxAfterDiscount)} + 지방교육세 ${formatKRW(eduTax)}`
                 },
                 {
                     id: 'guide_movein_reg', year: 2029, month: 5,
@@ -1774,7 +1640,7 @@
                 {
                     id: 'guide_movein_loan_stamp', year: 2029, month: 5,
                     timingLabel: '5. 입주·잔금 대출 실행 시 (2029.05)',
-                    title: '잔금 대출 약정서 인지세 (절반 부담)',
+                    title: '잔금 대출 약정서 인지세 (본인부담 50%)',
                     amount: mortLoanStampHalf,
                     note: state.applyMortgageToCash ? `잔금 대출 원금(${formatMan(currentLoanAmt)}) 기준 · 약정 시 은행 청구` : '잔금대출 미반영 시 0원'
                 }
@@ -1803,6 +1669,7 @@
                 { id: 'mid3', name: '중도금 3차', defaultDate: '2028-03-10', displayDate: '2028.03.10', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 14, details: [{ label: '분양가 중도금', val: formatKRW(floorObj.mid) }] },
                 { id: 'mid4', name: '중도금 4차', defaultDate: '2028-09-11', displayDate: '2028.09.11', baseMid: floorObj.mid, extraMid: 0, amount: floorObj.mid, isMid: true, monthsToMoveIn: 8, details: [{ label: '분양가 중도금', val: formatKRW(floorObj.mid) }] },
                 { id: 'final', name: '잔금 (분양가 잔금 + 확장·옵션 80%)', defaultDate: '2029-05-15', displayDate: '2029.05 (예정)', amount: balanceAmount, isMid: false, details: [{ label: '분양가 잔금', val: formatKRW(floorObj.balance) }, { label: '확장·옵션 80%', val: formatKRW(bal80 + opt80) }] },
+                { id: 'deferred_interest', name: '중도금 이자후불제', defaultDate: '2029-05-15', displayDate: '입주 시점 (후불제)', amount: recordedDeferredInterest, isMid: false, details: [{ label: '누적 이자후불제', val: formatKRW(recordedDeferredInterest) }] },
                 { id: 'tax_reg', name: '취득세 · 등기 부대비용 (기본 예산)', defaultDate: '2029-05-15', displayDate: '입주 시점', amount: mainTaxAfterDiscount + eduTax + regCost, isMid: false, details: [{ label: '취득·교육세', val: formatKRW(mainTaxAfterDiscount + eduTax) }, { label: '등기 부대비용', val: formatKRW(regCost) }] }
             ];
             window.__CURRENT_SLOTS__ = scheduleSlots;
@@ -2060,6 +1927,7 @@
             if (cat.includes('계약금 2차')) return 'down2';
             if (cat.includes('중도금 1차')) return 'mid1';
             if (cat.includes('잔금')) return 'final';
+            if (cat.includes('이자후불제')) return 'deferred_interest';
             return null;
         }
 
@@ -2084,24 +1952,32 @@
         }            
 
         function toggleSlotPaid(slotId) {
-            const idx = state.paymentLogs.findIndex(l => l.linkedSlotId === slotId);
+            const idx = state.paymentLogs.findIndex(l => (l.linkedSlotId || getSlotIdByCategory(l.category)) === slotId);
             if (idx >= 0) {
-                state.paymentLogs.splice(idx, 1);
+                state.paymentLogs = state.paymentLogs.filter(l => (l.linkedSlotId || getSlotIdByCategory(l.category)) !== slotId);
                 showToast('납부 완료 체크가 해제되었습니다.');
                 recalculateAll();
                 return;
             }
             const slot = (window.__CURRENT_SLOTS__ || []).find(s => s.id === slotId);
             if (!slot) return;
-            const defaultPayAmt = slot.isMid ? (state.useLoan ? (slot.extraMid || 0) : slot.amount) : slot.amount;
-            const inputDate = document.getElementById('custom-pay-date')?.value || todayISO;
+            const defaultPayAmt = slot.id === 'deferred_interest'
+                ? (slot.amount || 5000000)
+                : (slot.isMid ? (state.useLoan ? (slot.extraMid || 0) : slot.amount) : slot.amount);
+            const inputDate = document.getElementById('custom-pay-date')?.value || slot.defaultDate || todayISO;
+            const isDef = slot.id === 'deferred_interest';
             state.paymentLogs.push({
-                id: 'log_' + Date.now(), date: inputDate, category: slot.name.split(' (')[0],
-                amount: defaultPayAmt, memo: '체크리스트 완료 처리', linkedSlotId: slot.id
+                id: 'log_' + Date.now(),
+                date: inputDate,
+                category: isDef ? '중도금 이자후불제' : slot.name.split(' (')[0],
+                amount: defaultPayAmt,
+                memo: isDef ? '체크리스트에서 완료 처리된 이자후불제' : '체크리스트 완료 처리',
+                linkedSlotId: slot.id,
+                isDeferredInterest: isDef
             });
             const [y, m] = inputDate.split('-').map(Number);
             if (y && m) { state.calYear = y; state.calMonth = m; }
-            showToast(`${slot.name.split(' (')[0]} (${inputDate}) 납부 완료 처리!`);
+            showToast(`${isDef ? '중도금 이자후불제' : slot.name.split(' (')[0]} (${inputDate}) 납부 완료 처리!`);
             recalculateAll();
         }
 
@@ -2264,71 +2140,121 @@
             });
 
             const monthPlanned = (window.__CURRENT_SLOTS__ || []).filter(s => {
-                if (s.id === 'down1' || s.id === 'tax_reg') return false;
+                if (s.id === 'down1' || s.id === 'tax_reg' || s.id === 'deferred_interest') return false;
                 if (paidSlotIds.has(s.id)) return false;
                 const [sy, sm] = s.defaultDate.split('-').map(Number);
                 return sy === yr && sm === mo;
             });
-            
-            const monthCostGuides = (window.__COST_TIMELINE_GUIDES__ || []).filter(g => g.year === yr && g.month === mo);
+
+            const shortenLabel = (rawCategory) => {
+                const cleaned = rawCategory.replace(/\s*\(.*?\)/g, '').trim();
+                return cleaned
+                    .replace('계약금 1차', '계약1')
+                    .replace('계약금 2차', '계약2')
+                    .replace('중도금 1차', '중도1')
+                    .replace('중도금 2차', '중도2')
+                    .replace('중도금 3차', '중도3')
+                    .replace('중도금 4차', '중도4')
+                    .replace('중도금 이자후불제', '중도금이자')
+                    .replace('잔금 납부', '잔금');
+            };
 
             let gridHTML = '';
             for (let i = 0; i < firstDay; i++) gridHTML += `<div></div>`;
             for (let day = 1; day <= lastDate; day++) {
+                const dateISO = `${yr}-${String(mo).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                 const paidOnDay = monthPaidLogs.filter(l => parseInt(l.date.split('-')[2], 10) === day);
                 const planOnDay = monthPlanned.find(p => parseInt(p.defaultDate.split('-')[2], 10) === day);
+                const isSelected = state.selectedCalDate === dateISO;
 
                 let numBadgeClass = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs leading-none font-semibold text-slate-700';
                 let subLabel = '';
 
                 if (paidOnDay.length > 0) {
-                    numBadgeClass = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs leading-none font-extrabold bg-sky-200 text-sky-950 border border-sky-400/80 shadow-2xs';
-                    const rawName = paidOnDay[0].category.replace(/\s*\(.*?\)/g, '').trim();
-                    const compactName = rawName
-                        .replace('계약금 1차', '계약1')
-                        .replace('계약금 2차', '계약2')
-                        .replace('중도금 1차', '중도1')
-                        .replace('중도금 2차', '중도2')
-                        .replace('중도금 3차', '중도3')
-                        .replace('중도금 4차', '중도4')
-                        .replace('잔금 납부', '잔금');
-
+                    numBadgeClass = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs leading-none font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-400 shadow-2xs';
+                    const firstShort = shortenLabel(paidOnDay[0].category);
                     const slotId = paidOnDay[0].linkedSlotId || getSlotIdByCategory(paidOnDay[0].category);
                     const isPartial = slotId ? !getSlotPaymentSummary(slotId).isComplete : false;
-                    const displayLabel = isPartial ? `${compactName}*` : compactName;
+                    const extraCount = paidOnDay.length > 1 ? ` +${paidOnDay.length - 1}` : '';
+                    const displayLabel = `${firstShort}${isPartial ? '*' : ''}${extraCount}`;
 
-                    subLabel = `<span class="mt-0.5 text-[10px] leading-tight font-extrabold text-[#0e6ca5] whitespace-nowrap tracking-tighter">${displayLabel}</span>`;
+                    subLabel = `<span class="mt-0.5 text-[10px] leading-tight font-extrabold text-emerald-800 whitespace-nowrap tracking-tighter">${displayLabel}</span>`;
                 } else if (planOnDay) {
-                    numBadgeClass = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs leading-none font-extrabold bg-[#d8eaf1] text-[#0e6ca5] border border-[#0e6ca5]/35';
+                    numBadgeClass = 'w-7 h-7 rounded-lg flex items-center justify-center text-xs leading-none font-extrabold bg-amber-100 text-amber-900 border border-amber-400';
+                    const planShort = shortenLabel(planOnDay.name.split(' (')[0]);
+                    subLabel = `<span class="mt-0.5 text-[10px] leading-tight font-bold text-amber-800 whitespace-nowrap tracking-tighter">${planShort}</span>`;
                 }
 
-                const dateISO = `${yr}-${String(mo).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const cellRingClass = isSelected ? 'ring-2 ring-[#0e6ca5] bg-sky-50/80' : 'hover:bg-slate-100/80';
+
                 gridHTML += `
-                    <div onclick="selectCalendarDate('${dateISO}')" class="min-h-[46px] py-1 rounded-lg flex flex-col items-center justify-start cursor-pointer hover:bg-slate-100/80 transition">
+                    <div onclick="selectCalendarDate('${dateISO}')" class="min-h-[48px] py-1 rounded-lg flex flex-col items-center justify-start cursor-pointer transition ${cellRingClass}">
                         <span class="${numBadgeClass}">${day}</span>
                         ${subLabel}
                     </div>
                 `;
             }
-            
+
             document.getElementById('calendar-days-grid').innerHTML = gridHTML;
-            
+
             const upcomingSlot = (window.__CURRENT_SLOTS__ || [])
-                .filter(s => s.id !== 'down1' && s.id !== 'tax_reg' && !paidSlotIds.has(s.id) && s.defaultDate >= todayISO)
+                .filter(s => s.id !== 'down1' && s.id !== 'tax_reg' && s.id !== 'deferred_interest' && !paidSlotIds.has(s.id) && s.defaultDate >= todayISO)
                 .sort((a, b) => a.defaultDate.localeCompare(b.defaultDate))[0];
 
             const evBox = document.getElementById('calendar-month-events');
             const items = [];
-            if (upcomingSlot) {
-                items.push(`<div onclick="jumpToScheduleDate(${upcomingSlot.defaultDate.split('-').map(Number)[0]}, ${upcomingSlot.defaultDate.split('-').map(Number)[1]})" class="cursor-pointer flex items-center justify-between gap-2 bg-amber-50 border-amber-300 border rounded-lg px-3 py-2"><span class="font-extrabold text-amber-900 break-keep">⏳ 다음 임박: ${upcomingSlot.name.split(' (')[0]} (${upcomingSlot.defaultDate})</span><span class="text-[10px] font-black text-amber-800 bg-amber-200/70 px-1.5 py-0.5 rounded shrink-0">바로가기</span></div>`);
+
+            if (!state.selectedCalDate) {
+                if (upcomingSlot) {
+                    const [uy, um] = upcomingSlot.defaultDate.split('-').map(Number);
+                    items.push(`
+                        <div onclick="jumpToScheduleDate(${uy}, ${um})" class="cursor-pointer flex items-center justify-between gap-2 bg-amber-50 border-amber-300 border rounded-lg px-3 py-2">
+                            <span class="font-extrabold text-amber-900 break-keep">⏳ 다음 임박: ${upcomingSlot.name.split(' (')[0]} (${upcomingSlot.defaultDate})</span>
+                            <span class="text-[10px] font-black text-amber-800 bg-amber-200/70 px-1.5 py-0.5 rounded shrink-0">바로가기</span>
+                        </div>
+                    `);
+                } else {
+                    items.push(`<div class="text-slate-400 text-center py-1">예정된 다음 납부 일정이 없습니다. 날짜를 눌러 내역을 확인해 보세요.</div>`);
+                }
+            } else {
+                const pickedDate = state.selectedCalDate;
+                const pickedPaid = state.paymentLogs.filter(l => l.date === pickedDate);
+                const pickedPlanned = (window.__CURRENT_SLOTS__ || []).filter(s =>
+                    s.id !== 'down1' && s.id !== 'tax_reg' && s.id !== 'deferred_interest' && !paidSlotIds.has(s.id) && s.defaultDate === pickedDate
+                );
+
+                items.push(`
+                    <div class="flex items-center justify-between gap-2 bg-slate-100 border border-slate-200 rounded-lg px-3 py-1.5">
+                        <span class="text-[11px] font-extrabold text-slate-800">📅 선택한 날짜: ${pickedDate}</span>
+                        <button type="button" onclick="clearSelectedCalendarDate()" class="text-[10px] font-bold text-slate-600 hover:text-slate-900 underline">선택 해제</button>
+                    </div>
+                `);
+
+                pickedPaid.forEach(l => {
+                    items.push(`
+                        <div class="flex items-center justify-between gap-2 bg-emerald-50 border-emerald-300 border rounded-lg px-3 py-2">
+                            <span class="font-extrabold text-emerald-900 break-keep">✅ ${l.category}</span>
+                            <span class="text-[11px] font-black text-emerald-800 shrink-0">${formatKRW(l.amount)}</span>
+                        </div>
+                    `);
+                });
+
+                pickedPlanned.forEach(p => {
+                    items.push(`
+                        <div class="flex items-center justify-between gap-2 bg-amber-50 border-amber-300 border rounded-lg px-3 py-2">
+                            <span class="font-extrabold text-amber-900 break-keep">📌 ${p.name.split(' (')[0]}</span>
+                            <span class="text-[11px] font-bold text-amber-800 shrink-0">약정 예정일</span>
+                        </div>
+                    `);
+                });
+
+                if (pickedPaid.length === 0 && pickedPlanned.length === 0) {
+                    items.push(`<div class="text-slate-400 text-center py-2 border border-dashed border-slate-200 rounded-lg">${pickedDate}에 등록된 납부 내역이나 예정 일정이 없습니다.</div>`);
+                }
             }
-            monthPaidLogs.forEach(l => {
-                items.push(`<div class="flex items-center justify-between gap-2 bg-emerald-50 border-emerald-200 border rounded-lg px-3 py-2"><span class="font-extrabold text-emerald-800 break-keep">✅ ${l.date} · ${l.category}</span><span class="text-[11px] font-black text-emerald-700 shrink-0">${formatKRW(l.amount)}</span></div>`);
-            });
-            monthPlanned.forEach(p => {
-                items.push(`<div class="flex items-center justify-between gap-2 bg-blue-50/80 border-blue-200 border rounded-lg px-3 py-2"><span class="font-extrabold text-[#0e6ca5] break-keep">📌 ${p.defaultDate} · ${p.name.split(' (')[0]}</span><span class="text-[11px] font-bold text-slate-600 shrink-0">예정일</span></div>`);
-            });
-            evBox.innerHTML = items.length > 0 ? items.join('') : `<div class="text-slate-400 text-center py-1">이달의 입금 기록이나 예정 일정이 없습니다.</div>`;
+
+            evBox.innerHTML = items.join('');
+
             const hasPartialAny = (window.__CURRENT_SLOTS__ || []).some(s => {
                 const info = getSlotPaymentSummary(s.id);
                 return info.hasAny && !info.isComplete;
@@ -2340,7 +2266,23 @@
 
         function selectCalendarDate(dateISO) {
             const d = document.getElementById('custom-pay-date');
-            if (d) { d.value = dateISO; showToast(`${dateISO} 날짜가 선택되었습니다.`); }
+            if (d) d.value = dateISO;
+
+            if (state.selectedCalDate === dateISO) {
+                state.selectedCalDate = null;
+                showToast('날짜 선택이 해제되었습니다.');
+            } else {
+                state.selectedCalDate = dateISO;
+                showToast(`${dateISO} 날짜 내역을 확인합니다.`);
+            }
+            renderCalendar();
+            saveState();
+        }
+
+        function clearSelectedCalendarDate() {
+            state.selectedCalDate = null;
+            renderCalendar();
+            saveState();
         }
 
         function setTaxType(type) {
