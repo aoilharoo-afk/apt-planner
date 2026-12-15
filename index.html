@@ -2476,11 +2476,61 @@ const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
                 preMoveInCashRatio: raw.pr
             };
         }
-        
-        function copyShareLink() {
-            const encoded = packStateForUrl(state);
-            copyTextFallback(window.location.origin + window.location.pathname + '?opt=' + encoded, '설정 링크가 복사되었습니다!');
+
+        const SHARE_API_URL = 'https://script.google.com/macros/s/여기에_내_웹앱_배포_주소_입력/exec';
+
+async function loadSharedShortStateIfNeeded() {
+    const params = new URLSearchParams(window.location.search);
+    const shortId = params.get('s');
+    if (!shortId) return;
+
+    try {
+        const res = await fetch(`${SHARE_API_URL}?id=${encodeURIComponent(shortId)}`);
+        const result = await res.json();
+        if (!result.ok || !result.data) return;
+
+        const decoded = result.data;
+        state = {
+            ...state,
+            ...decoded,
+            appliances: { ...state.appliances, ...(decoded.appliances || {}) },
+            checkedItems: { ...state.checkedItems, ...(decoded.checkedItems || {}) },
+            paymentLogs: Array.isArray(decoded.paymentLogs) ? decoded.paymentLogs : state.paymentLogs,
+            plannedExtraBudgets: Array.isArray(decoded.plannedExtraBudgets) ? decoded.plannedExtraBudgets : [],
+            assets: Array.isArray(decoded.assets) ? decoded.assets : state.assets
+        };
+        saveState();
+        if (typeof recalculateAll === 'function') {
+            recalculateAll();
         }
+    } catch (e) {}
+}
+        
+        async function copyShareLink() {
+    try {
+        if (typeof showToast === 'function') {
+            showToast('짧은 공유 링크 생성 중...');
+        }
+        const res = await fetch(SHARE_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ payload: state })
+        });
+        const result = await res.json();
+        if (!result.ok || !result.id) {
+            throw new Error(result.error || 'create_failed');
+        }
+
+        const shortUrl = `${window.location.origin}${window.location.pathname}?s=${encodeURIComponent(result.id)}`;
+        copyTextFallback(shortUrl, '짧은 공유 링크가 복사되었습니다!');
+    } catch (e) {
+        const fallbackEncoded = typeof toBase64Url === 'function'
+            ? toBase64Url(JSON.stringify(state))
+            : btoa(encodeURIComponent(JSON.stringify(state)));
+        const fallbackUrl = `${window.location.origin}${window.location.pathname}?opt=${fallbackEncoded}`;
+        copyTextFallback(fallbackUrl, '임시 링크가 복사되었습니다.');
+    }
+}
         
         function copySummaryToClipboard() {
             const grandTotal = document.getElementById('total-grand-amount').textContent;
@@ -2509,6 +2559,7 @@ const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
         // 8. 초기 부팅
         // =========================================================================
         loadState();
+        loadSharedShortStateIfNeeded();
         const midLoanEl = document.getElementById('mid-loan-toggle'); if (midLoanEl) midLoanEl.checked = state.useLoan;
         document.getElementById('apply-mortgage-toggle').checked = state.applyMortgageToCash;
         document.getElementById('mid-rate-slider').value = state.midRate;
