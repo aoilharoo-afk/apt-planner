@@ -1083,7 +1083,7 @@
             const sharedOpt = params.get('opt');
             if (sharedOpt) {
                 try {
-                    const decoded = JSON.parse(fromBase64Url(sharedOpt));
+                    const decoded = unpackStateFromUrl(sharedOpt);
                     state = {
                         ...state, ...decoded,
                         appliances: { ...state.appliances, ...(decoded.appliances || {}) },
@@ -2412,9 +2412,73 @@ const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
             }
             return new TextDecoder().decode(bytes);
         }
+
+        function packStateForUrl(s) {
+            const packed = {
+                at: s.activeTab,
+                bp: s.balconyPrice,
+                fl: s.floorId,
+                ac: s.acId,
+                ap: s.appliances,
+                fr: s.flooringId,
+                ci: s.checkedItems,
+                ul: s.useLoan,
+                am: s.applyMortgageToCash,
+                lp: s.loanProduct,
+                tt: s.taxType,
+                mr: s.midRate,
+                la: s.loanAmount,
+                lr: s.loanRate,
+                ly: s.loanYears,
+                lm: s.loanMethod,
+                cy: s.calYear,
+                cm: s.calMonth,
+                sc: s.selectedCalDate,
+                pl: s.paymentLogs,
+                pe: s.plannedExtraBudgets,
+                as: s.assets,
+                tm: s.targetMoveInDate,
+                pr: s.preMoveInCashRatio
+            };
+            return toBase64Url(JSON.stringify(packed));
+        }
+
+        function unpackStateFromUrl(encoded) {
+            const raw = JSON.parse(fromBase64Url(encoded));
+            // 기존 전체 state 키로 보낸 링크와 짧은 약어 링크 모두 호환
+            if ('balconyPrice' in raw || 'floorId' in raw || 'paymentLogs' in raw || 'assets' in raw) {
+                return raw;
+            }
+            return {
+                activeTab: raw.at,
+                balconyPrice: raw.bp,
+                floorId: raw.fl,
+                acId: raw.ac,
+                appliances: raw.ap,
+                flooringId: raw.fr,
+                checkedItems: raw.ci,
+                useLoan: raw.ul,
+                applyMortgageToCash: raw.am,
+                loanProduct: raw.lp,
+                taxType: raw.tt,
+                midRate: raw.mr,
+                loanAmount: raw.la,
+                loanRate: raw.lr,
+                loanYears: raw.ly,
+                loanMethod: raw.lm,
+                calYear: raw.cy,
+                calMonth: raw.cm,
+                selectedCalDate: raw.sc,
+                paymentLogs: raw.pl,
+                plannedExtraBudgets: raw.pe,
+                assets: raw.as,
+                targetMoveInDate: raw.tm,
+                preMoveInCashRatio: raw.pr
+            };
+        }
         
         function copyShareLink() {
-            const encoded = toBase64Url(JSON.stringify(state));
+            const encoded = packStateForUrl(state);
             copyTextFallback(window.location.origin + window.location.pathname + '?opt=' + encoded, '설정 링크가 복사되었습니다!');
         }
         
