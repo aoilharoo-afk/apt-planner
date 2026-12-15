@@ -60,8 +60,7 @@
             overflow: hidden; white-space: nowrap; opacity: 0;
             animation: textSlideOut 0.65s ease-out 0.95s forwards;
         }
-    </style>
-    .payment-table-wrap {
+        .payment-table-wrap {
             width: 100%;
             overflow-x: hidden;
             border-radius: 12px;
@@ -92,6 +91,7 @@
         .payment-table td:nth-child(4) { width: 16%; }
         .payment-table th:nth-child(5),
         .payment-table td:nth-child(5) { width: 24%; }
+    </style>
 </head>
 <body class="tab-options-active antialiased selection:bg-blue-100 selection:text-blue-900">
 
@@ -1111,6 +1111,15 @@
                         plannedExtraBudgets: Array.isArray(parsed.plannedExtraBudgets) ? parsed.plannedExtraBudgets : [],
                         assets: Array.isArray(parsed.assets) ? parsed.assets : []
                     };
+                    state.assets = Array.isArray(state.assets)
+                        ? state.assets.map(a => {
+                            let normOwner = a.owner;
+                            if (normOwner && normOwner.startsWith('아내')) normOwner = '아내';
+                            else if (normOwner && normOwner.startsWith('남편')) normOwner = '남편';
+                            else if (normOwner === '부부 공동') normOwner = '공동';
+                            return { ...a, owner: normOwner };
+                        })
+                        : [];
                 } catch (e) {}
             }
         }
