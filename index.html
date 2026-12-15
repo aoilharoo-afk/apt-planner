@@ -1083,7 +1083,7 @@
             const sharedOpt = params.get('opt');
             if (sharedOpt) {
                 try {
-                    const decoded = JSON.parse(decodeURIComponent(atob(sharedOpt)));
+                    const decoded = JSON.parse(fromBase64Url(sharedOpt));
                     state = {
                         ...state, ...decoded,
                         appliances: { ...state.appliances, ...(decoded.appliances || {}) },
@@ -2392,10 +2392,32 @@ const monthlySavingNeeded = Math.round(additionalNeeded / monthsDiff);
             try { document.execCommand('copy'); showToast(msg); } catch (e) { showToast('복사 실패'); }
             document.body.removeChild(ta);
         }
+
+        function toBase64Url(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function fromBase64Url(b64url) {
+            let b64 = b64url.replace(/-/g, '+').replace(/_/g, '/');
+            while (b64.length % 4) b64 += '=';
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) {
+                bytes[i] = bin.charCodeAt(i);
+            }
+            return new TextDecoder().decode(bytes);
+        }
+        
         function copyShareLink() {
-            const encoded = btoa(encodeURIComponent(JSON.stringify(state)));
+            const encoded = toBase64Url(JSON.stringify(state));
             copyTextFallback(window.location.origin + window.location.pathname + '?opt=' + encoded, '설정 링크가 복사되었습니다!');
         }
+        
         function copySummaryToClipboard() {
             const grandTotal = document.getElementById('total-grand-amount').textContent;
             const paid = document.getElementById('paid-total-display').textContent;
