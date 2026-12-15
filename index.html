@@ -1025,11 +1025,11 @@
         ];
 
         const LOAN_PRODUCTS = {
-            newborn_special: { name: '신생아 특례 디딤돌', maxCap: 400000000, ltv: 0.70, defaultRate: 2.8, note: <br>'최대 4억 · LTV 70% 참고' },
-            newborn_first:   { name: '신생아 특례(생애최초 80%)', maxCap: 400000000, ltv: 0.80, defaultRate: 2.6, note: <br>'최대 4억 한도 내 LTV 80% 시뮬레이션' },
-            bogeumjari:      { name: '특례·보금자리론', maxCap: 360000000, ltv: 0.70, defaultRate: 4.0, note: <br>'LTV 70% 기준 시뮬레이션' },
-            custom:          { name: '일반·직접 설정', maxCap: 500000000, ltv: 0.70, defaultRate: 4.0, note: <br>'원금·금리 직접 조정' }
-        };
+            newborn_special: { name: '신생아 특례 디딤돌', maxCap: 400000000, ltv: 0.70, defaultRate: 2.8, note: '최대 4억 · LTV 70% 참고' },
+            newborn_first:   { name: '신생아 특례(생애최초 80%)', maxCap: 400000000, ltv: 0.80, defaultRate: 2.6, note: '최대 4억 한도 내 LTV 80% 시뮬레이션' },
+            bogeumjari:      { name: '특례·보금자리론', maxCap: 360000000, ltv: 0.70, defaultRate: 4.0, note: 'LTV 70% 기준 시뮬레이션' },
+            custom:          { name: '일반·직접 설정', maxCap: 500000000, ltv: 0.70, defaultRate: 4.0, note: '원금·금리 직접 조정' }
+};
 
         function calcStampHalfByLoan(loanWon) {
             if (!loanWon || loanWon <= 50000000) return 0;
@@ -1770,7 +1770,7 @@
             const prodObj = LOAN_PRODUCTS[state.loanProduct] || LOAN_PRODUCTS.newborn_special;
             const estimatedLoanCap = Math.min(prodObj.maxCap, Math.round(grandSupplyTotal * prodObj.ltv));
             window.__ESTIMATED_LOAN_CAP__ = estimatedLoanCap;
-            document.getElementById('estimated-loan-cap-text').textContent = `${formatKRW(estimatedLoanCap)} (${prodObj.note})`;
+            document.getElementById('estimated-loan-cap-text').innerHTML = `${formatKRW(estimatedLoanCap)}<span class="block text-xs font-semibold text-slate-600 mt-0.5">(${prodObj.note})</span>`;
 
             state.midRate = parseFloat(document.getElementById('mid-rate-slider').value);
             document.getElementById('mid-rate-display').textContent = `연 ${state.midRate.toFixed(1)}%`;
